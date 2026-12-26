@@ -12,14 +12,7 @@
       <span><b>The Second Call</b><small>Pilatus · Customer journey data strategy</small></span>
     </a>
     <nav class="topnav" aria-label="Chapters">
-      <a href="#status">Status</a>
-      <a href="#strategy">Strategy</a>
-      <a href="#journey">Journey</a>
-      <a href="#measure">Measure</a>
-      <a href="#record">Record</a>
-      <a href="#value">Value</a>
-      <a href="#days">90 days</a>
-      <a href="#limits">Limits</a>
+<a href="#brief">Brief</a><a href="#case">Case</a><a href="#status">Context</a><a href="#journey">Journey</a><a href="#measure">Measures</a><a href="#record">Data</a><a href="#days">Plan</a><a href="#predict">AI</a>
     </nav>
     <button id="menu" type="button" aria-haspopup="dialog" aria-controls="drawer">Contents
       <svg viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1h16M1 7h16M1 13h16"/></svg>
@@ -34,16 +27,18 @@
       <form method="dialog"><button class="closeX" aria-label="Close contents">×</button></form>
     </div>
     <nav class="toc" id="toc" aria-label="Contents">
-      <a href="#top"><span class="n">00</span><span class="t">The opening question</span><span class="d">The promise gap, the reading key and the argument in three lines.</span></a>
-      <a href="#status"><span class="n">01</span><span class="t">Where Pilatus stands</span><span class="d">Sales up, EBIT down, the mix moved, and what a score can hide.</span></a>
-      <a href="#strategy"><span class="n">02</span><span class="t">Closer to the customer</span><span class="d">Five moves that put Pilatus nearer the journey.</span></a>
-      <a href="#journey"><span class="n">03</span><span class="t">One journey, five moments</span><span class="d">From enquiry to the next aircraft, and three different customers.</span></a>
-      <a href="#measure"><span class="n">04</span><span class="t">The second call, measured</span><span class="d">A promise rate, a chase rate, and three ways they mislead.</span></a>
-      <a href="#record"><span class="n">05</span><span class="t">A record built for aircraft</span><span class="d">The serial number stays; the operator changes.</span></a>
-      <a href="#value"><span class="n">06</span><span class="t">The value I would add</span><span class="d">Four hypotheses and what I would not do first.</span></a>
-      <a href="#days"><span class="n">07</span><span class="t">The first 90 days</span><span class="d">One sponsor, one baseline, one gate at a time.</span></a>
-      <a href="#limits"><span class="n">08</span><span class="t">What this reading cannot say</span><span class="d">Assumptions, limits and the questions I would ask first.</span></a>
-      <a href="#sources"><span class="n">09</span><span class="t">Sources and method</span><span class="d">Every number has a page.</span></a>
+      <a href="#top"><span class="n">00</span><span class="t">The Second Call</span><span class="d">Independent study · Rufino Martin</span></a>
+      <a href="#brief"><span class="n">01</span><span class="t">The decision</span><span class="d">The request, the risk and the stop rule.</span></a>
+      <a href="#case"><span class="n">02</span><span class="t">One aircraft, one promise</span><span class="d">Take the adviser’s seat at 14:50.</span></a>
+      <a href="#status"><span class="n">03</span><span class="t">Why Pilatus, why now</span><span class="d">Five strategic moves and the financial context.</span></a>
+      <a href="#journey"><span class="n">04</span><span class="t">The customer journey</span><span class="d">Five moments and three very different customers.</span></a>
+      <a href="#measure"><span class="n">05</span><span class="t">Measuring what matters</span><span class="d">Test the arithmetic and break four assumptions.</span></a>
+      <a href="#record"><span class="n">06</span><span class="t">Customer intelligence</span><span class="d">Inspect the rows, joins and handover.</span></a>
+      <a href="#value"><span class="n">07</span><span class="t">Where to invest</span><span class="d">Compare four starting points.</span></a>
+      <a href="#days"><span class="n">08</span><span class="t">From pilot to strategy</span><span class="d">90 days, a two-year roadmap and the people accountable.</span></a>
+      <a href="#predict"><span class="n">09</span><span class="t">When to use prediction</span><span class="d">Give the simple rule a fair chance.</span></a>
+      <a href="#limits"><span class="n">10</span><span class="t">What would change my mind</span><span class="d">Seven assumptions to test.</span></a>
+      <a href="#sources"><span class="n">11</span><span class="t">Evidence and method</span><span class="d">Original sources, calculations and limitations.</span></a>
     </nav>
     <div class="drawerFoot">
       <p>An independent, public-source proposal by Rufino Martin · Data &amp; AI Labs.</p>
@@ -59,114 +54,95 @@
   <div class="wrap">
     <div class="heroGrid">
       <div>
-        <p class="eyebrow">Pilatus Aircraft Ltd · Customer journey data strategy</p>
-        <h1 class="heroTitle" id="heroTitle">The <em>second</em> call</h1>
+        <div class="subject"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3N//AABEIAb8BvwMBIgACEQEDEQH/xAAcAAEAAgMBAQEAAAAAAAAAAAAABgcEBQgBAwL/xABMEAEAAQMDAAQICQgGCQUAAAAAAQIDBAUGEQcSIZQTFzFBUVVh0RQiNnF0gZGxsgg0N1Jyc6HSFjJCVJKkIyQzNWJjZMHhFUNFU4T/xAAZAQEBAQEBAQAAAAAAAAAAAAAAAgEDBAX/xAAkEQEAAgICAgICAwEAAAAAAAAAAQIDERMxElEhMjNBIiNhBP/aAAwDAQACEQMRAD8AqcB9J84AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJaCSbK2vb3XmV4VOq2cLKpjrW7d23NXhY8/ExPlj0JrHQdnz/87i93q97nOSsTqZXGO0xuFTC2vEbqHr3G7vV7zxG6h69xu71e9nNX23it6VKLa8Ruoevcbu9XvPEbqHr3G7vV7zmr7OK3pUotrxHah69xu71e9pN4dGGVtbQr2rXtUs5FFqqimbdNqaZnrVRT5efa2MtZZOO0IANxtLQbm5ddsaVZyKMeu9TVVFyumaojqxz5lhR0Hahx/v3G7vV7y2Ste5ZFLTG4VKLa8R2oevcXu9XvaPcfRRr+i41eVYrs6jZo7aosRMVxH7M+X6mRlrP7bxW9IDw9fq3R1rlNHkmaop+ZatvoRz7luiuNcxo61MT+b1e9Vr1r2ytLT0qcSXfO0b2zs/GxMjLt5VWRam5FVFE08RE8cJJoHRHm63o2HqdrV8e1Rk2ouRRVYqmaefrZyViNt47K2E43v0c5W0NLtZ9/UrOTTcvRaiii1NMxMxM89s+xB21tFo3CZrMdgNptnRL24dcxdKx7kW7l+ZiblVPMUREczMx9SpnREbasW14js/j/AH7jd3q96Gb62blbOzMaxkZNvJt5FE1UXaKJpjmJ7Y7URlrM6hU47RG5RjgSLZG1ru7tVu6dYyqMau3Ym9166JqiYiqI44j5048R2oevcbu9XvJyVrOiMdpjcKlFteI3UPXuN3er3vJ6DtQ9e43d6vezmr7bxW9Kme8N5l7buYu7425Vk0V3Zyqcfw8Uz1fjcdvH1p74jtQ9e4vd6ve2clY7ZGO09KlG53boFzbGuXdKv5FGRXbppq8JRT1Y7fZLebG6PcneOBkZePqNnFixd8FNNdqapns557J9rZvERtkUnekLeLM1zogzdH0jL1G5rOPcoxrU3JopsTE1cebnlW1izdyL1uzYt13LtyqKaKKY5mqZ8xF4mNwTSYnUvwLP0HoZ1bNs03tWzrOBFUc+Copm5XT8/kiG0yOg2ItTOLr0zXx2Rdxo4n7JTy132rispwSPduy9Z2pcidRtUV41VXFGTZnmifZ2xzE/OjlXxYmfQuLb+YRNZj4kFoaX0N52padi5tGtY1FN+1TcimbFUzHMc8eX2srxHZ/r3G7vV70zmr7XxW9KlFteI3UPXuN3er3niN1D17jd3q97Oavs4relSi2vEdqHr3G7vV7zxHZ/r3G7vV7zmr7OK3pUotmeg7P9e43d6vervcml2NF1W7p9jULWdNnsu3bVE00xV56Y9PDa5ItOoTOOY7aoB0QAAAAAAAAAA+uLk3sPJtZWLdqtZFmqK7dyieJpqhe+3Ol7Qruk2Z1+/cxM+I6t2imxXXTVP61M0xPZPt/8qDfu3VTFymq5TNdETE1U9bjrR6OfM53xxZ0peaujfG1sz1ne7ne/lPG1sz1ne7ne/lR7a3R/sXc2k2tRwIzurV2XLfwuetbrjy0y3Hid2l+pnd6qeWYpE6emJtPyyPG1sz1ne7ne/lPG1sz1ne7ne/lY/ic2n+pnd6qPE5tP9TO71Uf1t/kyPG1sz1ne7ne/lRXpO39tvcOz8nTtKzbl7Kru2qqaJx7lHZTXEz21REeSEi8Tu0/1M7vVSLdJXR3oG29p5OpaZRlRk27lqmnwl+ao4qriJ7PmltfDcMt5aRboc/SDp/7u7+F0lDm3oc/SDp/7u7+F0k3P92YvqiOV0l7UxdRuafk6lVayLV2bVcVWK+rTVE8TE1cceX2pZTVTdoiqmYmmqOaao86j9d6JtxaruLUMui5gUY2VlV3Imq5V1opqq554iny8e1dGl4nwDTsbDiua/g9qi3FU+WriIjlztER8wqszPxKh+l/blnRd24+bh24t4+oTFyqimOIpuRMdbj5/L9q/sX82s/sU/cp7p5zbVWo6Hg0zE3aK5u1R6ImYiP8AuuHF/NrX7FP3KvuaxtlPtKjvygflFpf0Or8a0ejb5C6J9FpVd+UD8otL+h1fjWj0b/IXRPotLbfSGR95Rjp8+SWJ9Oo/DUoNfnT78ksT6dR+GpQbvg+jjm+xC2egLSJu6jqGs3KeaLNEY9qZ/Wq7av4RH2qmmYiOap4j0um+i7R50bZeBauUdW9fo+EXI9E19vH2cMz21UxV3baV9eImIme2fJHpV7036ROobR+G26ebun3YuzMfqT8Wr74n6nu6dzfAekvbunxcnwc0XKb0c9n+k7Kef8MJxqeHb1DT8nDv0xVbv2qrdUT5OJjj/u80brMS9E6tEw5+6G9V0/Rt1ZOTquXZxLFWDVRFy7VxHWmuieP4SvLTd2aBquZRh6dq2Lk5FUTNNu1c5mYjyy5Yz8O5p+bkYN+OLmNdqtVc+mmeOUx6F/0hYU/8i9+F3yY9x5OWO8xPi6QR/K3rtnFyLuPk61h2r1qqablFdyImmY8zfzHPlcpb1+V+sT5/hdz73LHTznTpkt4w3+Zl4+f0wWMvDvUXrF3VLM0XKJ5iY5pdHuT9mfK/RPp1r8UOsFZo1MQnFO4lzd0zfL7N/dW/uT78n75P6n9Lj8EID0y/L7N/dW/uT78n35Pan9Mj8ELv+KE1/ImfSD8itZ+iV/crHoD0OxkZOdrd+imu5j8WLHMf1ZmOaqvn44j7Vm9IU8bJ1qf+kr+5VXQXuTG07Ny9FzblNqMuYu49yueImuI4mnn0zHEx80udd8c6Xb7wuvUcyzpuBfzcqavA49uq5XNMczxEczwiWzekvSd16nXp9jGysTIi3Ny34fq8XKY454mmZ4ntjsTWumm5TNNcRVRVHbE9sTCJ53RttXKuTetaZ8Dvz/7mFcqszH+GeP4Oca/bpO2+13TcXWtJydOy6aa7N+3NExPmnzTHomJ7eXJeTZqsXr+PVPWrtV1W5n0zEzHK194dGms6Zj3MzQNWz8yzRHWrx7mRV4SI/wCHt+N8ypblU/Gmeet2zPPl5enBER+3nyz/AI6A2/0n7SwNC0/EydRu03rOPRRcpjFuzxVEcT2xT2s/xtbM9Z3u53v5Wo0Doo2xqGiYGZkUZvhb+PRcr6uTMRzMczwz/E7tP/687vVTjPht1jyZHja2Z6zvdzvfyvfG1sz1ne7ne/lY3ic2n+pnd6qPE5tP9TO71Uf1t/kyPG1sz1ne7ne/lPG1sz1ne7ne/lY09Du0oj/Z53epRLpD2lsvaGmRVFvMuahf5jGszlT28eWqfZHY2IpM6ZM2iGfv7pXwb+kTh7VyLtd/IiabmRNuq34Gn2daInrT/BTHpedvEc/aPTSkVj4ea95sAOjmAAAAAAAAAAAGmpHsfd2ZtHU5ycemb2Pdji/jzPEVx5pj0TCwZ6cqI8uhz9eRHuU2mfRtuHTdK1OMLXcPGv6fk1xHhb1mmubFfkieeP6s+f7XHJSvenWl56THx6W/Uk94j3Hj0t+pP8xHuWZb27oNdMVU6Rp9VMxzExj0TE/wfv8Ao1oXqbA7tT7nn8qenfVvar/Hpb9ST3iPc0W9elGjde372k06ZOPN2u3X4Tw3W46tUVeTj2Lt/o1oXqbA7tT7kJ6YdG0vB2Ll38PTsSxdi9ZiK7dmmmqOblPPbENram+mWi2u1b9Dn6QcD9i7+GXSPmc3dDnZ0haf+7u/hdJGb7GH6tRe3PoNm7XZvath0XaKppqpquxE0zHliWg3F0mbb0jGr8Dm052VxPUsYs9aZn2z5IhQu8aY/pbrXZH59e83/FLUOlcEItmnem11nWMrcG4K9Uzqub1+7TPEeSimJiIpj2RH/d1di/m1r9in7nIGP+cWv3lP3w6/xfza1+xH3Jz6iIhuGd7Ud+UD8otL+h1fjWj0b/IXRfotKrvygflHpf0Or8a0ejf5C6J9FpTb8cKr95Rfp+mI2jiTMxH+vUeX9mpQUV0T5Ko+2HYWXh4ubRFGZj2r9FM9aKblEVRE+nta/K0HSIxrsxpeHzFEzE+Ap8vHzNx5fGNF8fl8uZtpaTVrm5NO02I5pvXo8J7KI7av4Q6upppooimmOKYjiIjzQo38n3R5v6jmazdo5px7NNm1VP69fbV9kRH+JdWqajjaVp2Rn5lfUx8eia7kxHMxEexmafK2m46+MKv3X0a7g1vdt/W7GpYNuPCUVWKKor5opp44iePbz9q17EVeBoi5xNcR8bjycoH44Nocf7fM7P8ApK/ck+2Ny6bufCrzNJuV12aLk26vCUTRMVeXySi3lr5VGt/CkOmvRv8A03eFWZbp4tahbi7z5uvHFNX3RP1sfoW/SFh/R734YWR05aP8O2nTqFunm7p96K5n/l1fFq+zmJ+pW/Qt+kLD+j3vwu8W3icZrrI6Qco71+V2sfS7n3urnKO9flfrH0u596f+f7SrN9X42fVTTu7RJqniPh1qOfnqiIdY+Zx1Zu3LF23es1dW7ari5RV6KomJifth1FsrdWFunRrWXj3KYvxEU5Fn+1br88cej0NzxPbMMxpS3TTYuWt93q7lMxTes26rc8dlURHE8fWnvQFj3bW2M29comm3eyubcz/aiKYif4p5q+g6VrdFujV9Oxsym3PNHhrcVdWfYzMXHsYePRYxrVFmzbjiii3T1aaY9EQ5zk3XS4pq22j6RKop2RrM1TxHwWrtUFoOwdx6/p9vUNLxbNzGqqmKaqsimmeYn0T7Vi9Nm8MejAnbmBepuZN6YnKmmeYtUR/Z+eZ83o5YXQdurHsU3tu512m3XXXN3Emrsivn+tRz6fPH1rp5VpuE21N9Pnj5PSVsjSq8rUqMfK0zGiOtTfv03KqI8nZMfG+9JtndK+n6/qNjTMzDvYeZenqW5j49uury8cx2x5J8sLAycezmY9yxk26Ltm5T1a7dccxVE+aYRvRuj7bGialTqGnaZFGTRz4Oqu9cri3z+rFVUxDnNomPntfjMT8JRHxo7XMvSpp1nTd9anYxqYpt3ZovRREcRTNdPMx9vP2uj9U1DF0vAvZuffosY9mnrV3K54iP/LlveGtTuDcWoarFNVNN+v8A0dFX9miI4pj7I5+teDtGafhYOkdM1Gm6ViYU6PNfwezTamrw8Rz1Y458jM8elv1J/mI9ydbW29ot7bel3bulYVddeLbmqqqxTMzPVjt8ja/0a0L1Ngd3o9yfKm+lRF/asPHpb9Sf5iPcePS36k/zEe5Z/wDRrQvU2B3en3MXUtJ2zpmHezc3TNNs49mmarldWPRxEfYeVPTdW9q6jpyiuPi6FM//AKI9yrdw61mbg1W9qOoXevduTxERHxaKfNTHsj3snd+t2td1ivIw8Ozh4dEdXHsW7VNHFPpq4jyy0j1Y6RHy817zPwAOjkAAAAAAAAAAAAAAPY4eAJdpHSTujR9PtYOHm2psWo4o8NZiuqI9HLM8bm8P73id1hBRHHX0vksnfjc3h/e8Tuse9rdf6QNw7h0yvTtVv49eNXVTVVTRYimeaZiY7fnhFg46+jks2Gg6xmaDqdvUdNrooybcTFNVdPWjieyexKvG3vDj86w+6x70FGzSs9wyLzHT75+Xez87IzMmYqvZFyblyaY4iapnmezzdr4ArTNvaKporpqjy01RVHzwnNHS3u6iiKacnEiIjiP9Vj3oKJmsT22LTHTc7m3Nqe6Mmzk6zctXLtmiaKJt2oo4iZ5bfSukzc+k6dj4GFkYtOPj0xRbirHiqYj5+UPDwrrTfOd7Tvxu7w/vWJ3WPe8q6Wt310zTVk4c0zHEx8Fj3oKM4q+jksku299a7tnTowNHu41qx1pqnwliKpmqfPMvvrfSLuXXNNu6fqGTjzjXuOvFqxFM+XnjnlExvHXvRyWe8t9tneOtbXt37ekX7VFN+qKrkXbUVxMxHHMehoBs1ie0xaY6TPO6T90ahhXsPMv4lyxeomi5T8GiOYn60d0DWs3b2p29R0yqijJt0VUU1V0daOJjiexrhkUrEab5zvad+NzeHnysPuse9DNQzL2oZt/Nyaom/frm5cmmOI60+XiGOEUrHRN5nsZem6lm6VlU5WmZd3FyKeyK7U8fb6frYgqYie2ROlg4fTDunHt9S/GDlcdkVXLM0z9fVmGHrHSjurVLVVn4ZaxLVXljFt9Wr5utPMoUI4qelclnszNVU1VTM1VTzVVM8zM/OU1TTVTVFVVNVM80zTPExPsl4L1Cdym+idKe6NKtUWasi1m2qI4iMqjmr/FHEtrf6atwV25ps4GnWauP63FdXH1cqzETir6VyWbjX9z6zuO5FesZ1y9FM8024iKbdPzUw089vPtBUViOkzaZTTC6Ud1YOHZxMbJxabNiiLdETjRMxTEcR28vt43N4f3vE7rHvQUTx19K5Le068bm8P73id1j3tTuPfOv7lxKMTVcuiqxTV1upatRRFU+bnjyo2EY6x+ib2n9gC0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/9k=" alt="Pilatus"><span>Independent case study<br>Customer journey strategy</span></div>
+        <h1 class="heroTitle" id="heroTitle">The second <br>call<span>.</span></h1>
         <p class="heroQ">When an operator calls a second time about the same issue, what did they need to know that we could have told them earlier?</p>
-        <p class="heroStand">Pilatus has spent two years pulling more of the customer’s journey inside its own walls: two US businesses became one, Air Alliance came in-house, and the fleet was renewed. This is a public-source reading of where the company stands, what that strategy asks of its customer data, and the one decision I would take first.</p>
-        <p class="heroMeta"><span>Rufino Martin · Data &amp; AI Labs</span><span>Public sources only</span><span>26 December 2026</span><span>About 22 minutes</span></p>
-        <div class="heroActions">
-          <a class="btn primary" href="#status">Read the proposition <span aria-hidden="true">↓</span></a>
-          <a class="btn ghost" href="#days">Jump to the 90-day test</a>
-        </div>
+        <p class="heroStand">A proposal for Pilatus Aircraft: measure the promises that help operators plan their next move, starting with one service centre.</p>
+        <div class="heroActions"><a class="btn primary" href="#brief">Brief · 90 sec</a><a class="btn ghost" href="#case">Try the case · 5 min</a><a class="btn ghost" href="#route">Full study · ~22 min</a></div>
+        <p class="heroMeta"><span>Rufino Martin</span><span>Data &amp; AI Labs</span><span>26 Dec 2026</span></p>
       </div>
 
-      <figure class="coverFig" aria-labelledby="pgCap">
-        <div class="figtag"><span class="tag" style="color:var(--ink);border-color:var(--line2)">The promise gap</span><span class="tag illustrative">Illustrative</span></div>
-        <svg viewBox="0 0 560 440" role="img" aria-labelledby="pgTitle pgDesc">
-          <title id="pgTitle">The promise gap</title>
-          <desc id="pgDesc">Two lines across five moments, from enquiry to the next decision. The dashed line, what was promised, stays high. The solid line, what the operator could see, sags through delivery and in-service support. A red marker in the gap reads: the second call, any news?</desc>
-          <defs>
-            <linearGradient id="pgFill" x1="0" x2="1" y1="0" y2="0">
-              <stop offset="0" stop-color="#FF5A47" stop-opacity="0.02"/>
-              <stop offset="0.42" stop-color="#FF5A47" stop-opacity="0.15"/>
-              <stop offset="1" stop-color="#FF5A47" stop-opacity="0.04"/>
-            </linearGradient>
-          </defs>
-          <g stroke="#7EC8FF" stroke-opacity="0.07">
-            <path d="M36 80H532M36 150H532M36 220H532M36 290H532M36 360H532"/>
-            <path d="M56 58V360M180 58V360M308 58V360M430 58V360M524 58V360"/>
-          </g>
-          <text x="36" y="20" class="pgCap">CLARITY ABOUT WHAT HAPPENS NEXT</text>
-          <g class="pgLegend">
-            <path d="M338 16H364" stroke="#7EC8FF" stroke-width="1.8" stroke-dasharray="5 5"/>
-            <text x="370" y="20">what we promised</text>
-            <path d="M338 34H364" stroke="#FF5A47" stroke-width="2.2"/>
-            <text x="370" y="38">what the operator could see</text>
-          </g>
-          <path class="pgBand" d="M56 150 C110 150 130 124 180 124 S260 118 308 118 S380 128 430 128 S490 116 524 116 L524 262 C490 262 450 300 430 300 S340 300 308 292 S220 292 180 232 S100 206 56 206 Z"/>
-          <path class="pgPromise" d="M56 150 C110 150 130 124 180 124 S260 118 308 118 S380 128 430 128 S490 116 524 116"/>
-          <path class="pgActual" d="M56 206 C110 206 130 232 180 232 S260 292 308 292 S380 300 430 300 S490 262 524 262"/>
-          <g class="pgDots">
-            <circle cx="56" cy="206" r="4"/><circle cx="180" cy="232" r="4"/><circle cx="308" cy="292" r="4"/><circle cx="430" cy="300" r="4"/><circle cx="524" cy="262" r="4"/>
-          </g>
-          <path d="M332 122V286" stroke="#FF5A47" stroke-width="1.5" stroke-dasharray="2 5" opacity="0.85"/>
-          <circle cx="332" cy="286" r="8" fill="#FF5A47" opacity="0.22"/>
-          <circle cx="332" cy="286" r="4.2" fill="#FF5A47"/>
-          <rect x="238" y="176" width="190" height="52" rx="7" fill="#0e1d2b" stroke="#2b4358"/>
-          <text x="333" y="197" text-anchor="middle" class="pgCall">THE SECOND CALL</text>
-          <text x="333" y="218" text-anchor="middle" class="pgSub">“any news?”</text>
-          <g class="pgStage">
-            <text x="56" y="388" text-anchor="start">Enquiry</text>
-            <text x="180" y="388" text-anchor="middle">Order</text>
-            <text x="308" y="388" text-anchor="middle">Delivery</text>
-            <text x="430" y="388" text-anchor="middle">In service</text>
-            <text x="532" y="381" text-anchor="end">Next</text>
-            <text x="532" y="393" text-anchor="end" class="pgNext2">decision</text>
-          </g>
-          <text x="36" y="424" class="pgNote">Illustrative. Time not to scale; no real customer data.</text>
-        </svg>
-        <p class="figkey" aria-hidden="true"><span class="k1"><i></i>what we promised</span><span class="k2"><i></i>what the operator could see</span></p>
-        <figcaption id="pgCap">The second call lives in the gap between what was promised and what the operator could see. Most of the journey happens after the aircraft is delivered.</figcaption>
-      </figure>
+<figure class="plate" aria-label="An illustrative PC-12 case. A gap between a promised update and the next call.">
+ <div class="platebar"><span>CASE &nbsp; / &nbsp; C-27</span><span>PC-12 &nbsp; · &nbsp; 3107</span></div>
+ <svg viewBox="0 0 600 333" aria-hidden="true" fill="none">
+  <defs><pattern id="paper" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M0 30V0H30" stroke="#9dd5ff" opacity=".2"/></pattern>
+  <linearGradient id="metal" x1="0" x2="0" y1="0" y2="1"><stop stop-color="white"/><stop offset=".5" stop-color="#daedff"/><stop offset="1" stop-color="#729aba"/></linearGradient></defs>
+  <path fill="url(#paper)" d="M0 0H600V330H0z"/>
+  <g stroke="#8fc5eb" opacity=".53"><circle cx="300" cy="165" r="145" stroke-dasharray="1 6"/><circle cx="300" cy="165" r="116" opacity=".46"/><path d="M0 165H600M300 0V330" stroke-dasharray="12 6 2 6"/><path d="M0 18V0H18M582 0H600V18M0 312V330H18M582 330H600V312"/></g>
+  <g transform="translate(0 12) rotate(-10 302 145)" stroke="#103657" stroke-linejoin="round" stroke-width="1.6">
+   <path fill="#b3d2ec" d="M288 141L201 25 169 10 211 9Q222 9 232 16L397 142Z"/><path fill="#f2f8ff" d="M327 135L202 14 224 14 394 136Z"/><path d="M225 57L244 54M248 88L274 84"/>
+   <path fill="url(#metal)" d="M94 124L69 36 94 35Q103 36 109 44L166 131Z"/><path d="M77 45L111 46 117 55 80 54Z" fill="#ec5747" stroke="none"/>
+   <path fill="#e4f2ff" d="M71 38L41 16H61L98 35 96 41 58 59H31Z"/>
+   <path fill="url(#metal)" d="M62 120L122 116 242 112 384 112Q408 112 421 122L444 141 504 146 529 156 529 172 496 181 405 184 364 192 284 186 198 159 104 137 62 130Z"/>
+   <path fill="#003761" d="M74 125Q204 136 280 154T525 164L500 175Q340 197 222 158Z" stroke="none"/>
+   <path d="M85 126Q180 131 262 148T522 160" stroke="#f36052" stroke-width="3"/>
+   <path fill="#123956" d="M381 122L401 122 410 141 380 138ZM407 123L418 125 437 141 416 141Z"/>
+   <g fill="#184565"><rect x="202" y="121" width="14" height="16" rx="5"/><rect x="230" y="121" width="14" height="16" rx="5"/><rect x="258" y="121" width="14" height="16" rx="5"/><rect x="286" y="121" width="14" height="16" rx="5"/><rect x="314" y="121" width="14" height="16" rx="5"/><rect x="342" y="121" width="14" height="16" rx="5"/></g>
+   <path d="M157 142V122Q157 118 164 118H184Q189 118 189 124V152M448 144V177M473 145V180" stroke-width="1"/>
+   <path fill="url(#metal)" d="M289 163L380 167 214 288Q209 292 200 292H162L194 280Z"/><path fill="#fafcff" d="M359 167L207 286 181 288 195 280 307 166Z"/>
+   <path d="M211 269L225 273 269 238 251 232M254 230L279 237M166 292L194 279 191 286" stroke-width="1"/>
+   <path d="M524 164L554 165Q557 168 525 174Z" fill="#e9f6ff"/>
+   <g stroke="#c7e4f9"><ellipse cx="532" cy="165" rx="12" ry="79" stroke-width=".8" opacity=".52"/><path d="M533 166L540 96 536 88 531 166 524 235 529 243Z" fill="#b9d5ef"/><path d="M532 158Q554 163 553 166L532 171Z" fill="#d9eeff"/></g>
+  </g>
+  <path d="M12 288H96L139 245M475 60H582M475 60L433 102" stroke="#91c1e1"/><g fill="#d2e6fb" font-family="JetBrains Mono" font-size="13"><text x="12" y="309">ZRH · 14:50</text><text x="482" y="49">ILLUSTRATIVE</text></g>
+ </svg>
+ <div class="gapline"><span>09:35<small>Promise</small></span><span>15:00<small>Update due</small></span><span>15:27<small>“Any news?”</small></span></div>
+ <figcaption>One possible outcome · times in Zurich · schematic</figcaption>
+</figure>
     </div>
 
-    <div class="legend" aria-label="How to read this page">
-      <div class="lg"><span class="tag record">Public record</span><p>Every figure, date and quotation is dated and linked to a public source. Nothing internal to Pilatus is used.</p></div>
+  </div>
+</section>
+<section class="chapter" id="brief" aria-labelledby="briefTitle"><div class="wrap">
+    <header class="chapHead"><p class="kicker"><b>01</b> / 11 · The decision</p>
+    <h2 id="briefTitle">Give the operator time to decide.</h2><p class="lede">I would ask one civil service centre to test a simple change: agree the next update with the operator, name the person responsible and keep that promise even when the answer is still pending.</p></header>
+    <div class="briefGrid"><div><h3>Why start here?</h3><p>Pilatus directs operators to authorised centres for parts, warranty and service history. A missing part and a missing update leave different evidence. Only one of them can be solved by a message. <a class="src" href="#src-15">15</a></p>
+    <h3>What would justify a second centre?</h3><p>More commitments kept without fewer recorded. Fewer chases in comparable cases. Operators able to plan sooner, without transferring extra work or risk to advisers. If parts lead time dominates and communication is already good, take the problem to Operations instead.</p></div>
+    <div class="ask"><p class="kicker">Decision requested · proposal</p><h3>Authorise a 90-day evaluation</h3><ul><li>One service leader to own the decision.</li><li>Approved access to a limited historical case sample.</li><li>Advisers, Customer Care, IT and an analyst working together.</li><li>Use existing tools if suitable. No new platform or customer-facing AI.</li></ul></div></div>
+    <div class="next"><a href="#case">Try the operator case →</a><a href="#days">Review the plan →</a><a href="#limits">Challenge the assumptions →</a></div>
+  </div>
+</section>
+<section class="chapter" id="case" aria-labelledby="caseTitle"><div class="wrap">
+    <header class="chapHead"><p class="kicker"><b>02</b> / 11 · One aircraft, one promise</p>
+    <h2 id="caseTitle">It’s 14:50. Dispatch is still unconfirmed.</h2><p class="lede">A medical transport operator needs to allocate tomorrow’s crews. A replacement component for PC-12 serial 3107 is pending. You own the customer update, not the technical decision.</p></header>
+    <div class="exhibit"><div class="routeHead"><p class="kicker"><b>C-27</b> · Monday 9 March 2026 · Zurich time</p><span class="tag illustrative">Fictional case</span></div>
+    <div class="caseGrid"><ol class="events"><li><time>09:10</time>Operator A opens a parts enquiry.</li><li><time>09:35</time>You promise an update by 15:00.</li><li><time>13:40</time>Parts team: no dispatch confirmation.</li><li><time>14:50</time>Ten minutes left. What do you do?</li></ol>
+    <div><div class="actions" role="group" aria-label="What would you do?"><button class="choice" type="button" data-action="wait">A &nbsp; Wait for dispatch confirmation</button><button class="choice" type="button" data-action="update">B &nbsp; Send an update without a delivery date</button><button class="choice" type="button" data-action="escalate">C &nbsp; Escalate unclear ownership internally</button></div>
+    <button class="reset" id="rewind" type="button">Rewind to 14:50</button></div></div>
+    <div id="caseAfter" hidden aria-live="polite"><div id="caseOutcome"></div>
+    <button type="button" class="btn small" id="repeatChase" aria-pressed="false" hidden>What if they have to ask twice more?</button>
+    <p class="exfoot" id="repeatNote" hidden>At 15:35 you also promise an update by 15:50. That deadline passes. The desk calls at 15:54 and emails at 15:59. That’s two missed promises and three chases, but still only one affected case.</p>
+    <p class="formula">On time / due · chased cases · chase contacts &nbsp; <b id="caseTotals"></b></p><div class="next"><a href="#trace" id="proofLink">Trace this result to the records →</a><a href="#journey" id="serviceLink">See the operator’s perspective →</a></div></div>
+    <p class="exfoot">Each choice plays a possible sequence through 16:00. No message is sent. None establishes aircraft availability. Safety and aircraft-on-ground escalations always take precedence.</p></div>
+    <div class="next"><b>Five-minute route</b><a href="#trace">Inspect the case →</a><a href="#ex-days">Then decide whether to pilot →</a></div>
+  </div>
+</section>
+<nav id="route" aria-label="Contents by chapter"><div class="wrap"><div class="routeHead"><p class="kicker">Full study · 11 chapters</p><a href="#brief">Start at the decision ↑</a></div><div class="routeGrid">      <a href="#brief"><span class="rn">01</span><span class="rt">The decision</span><span class="rd">The request, the risk and the stop rule.</span></a>
+      <a href="#case"><span class="rn">02</span><span class="rt">One aircraft, one promise</span><span class="rd">Take the adviser’s seat at 14:50.</span></a>
+      <a href="#status"><span class="rn">03</span><span class="rt">Why Pilatus, why now</span><span class="rd">Five strategic moves and the financial context.</span></a>
+      <a href="#journey"><span class="rn">04</span><span class="rt">The customer journey</span><span class="rd">Five moments and three very different customers.</span></a>
+      <a href="#measure"><span class="rn">05</span><span class="rt">Measuring what matters</span><span class="rd">Test the arithmetic and break four assumptions.</span></a>
+      <a href="#record"><span class="rn">06</span><span class="rt">Customer intelligence</span><span class="rd">Inspect the rows, joins and handover.</span></a>
+      <a href="#value"><span class="rn">07</span><span class="rt">Where to invest</span><span class="rd">Compare four starting points.</span></a>
+      <a href="#days"><span class="rn">08</span><span class="rt">From pilot to strategy</span><span class="rd">90 days, a two-year roadmap and the people accountable.</span></a>
+      <a href="#predict"><span class="rn">09</span><span class="rt">When to use prediction</span><span class="rd">Give the simple rule a fair chance.</span></a>
+      <a href="#limits"><span class="rn">10</span><span class="rt">What would change my mind</span><span class="rd">Seven assumptions to test.</span></a>
+      <a href="#sources"><span class="rn">11</span><span class="rt">Evidence and method</span><span class="rd">Original sources, calculations and limitations.</span></a></div>    <div class="legend" aria-label="How to read this page">
+      <div class="lg"><span class="tag record">Public record</span><p>Public documents and dated announcements. No internal Pilatus data.</p></div>
       <div class="lg"><span class="tag inference">Inference</span><p>Our reading of what the record means. Argue with it: it is labelled so you can.</p></div>
       <div class="lg"><span class="tag illustrative">Illustrative</span><p>Fictional numbers for worked examples. The arithmetic is real; the data is not.</p></div>
     </div>
-
-    <div class="gist" aria-label="The argument in three lines">
-      <div class="g"><span class="gn">01 · WHAT CHANGED</span><p><b>An aircraft maker is becoming a service owner.</b> US consolidation, Air Alliance and a digital core put more of the journey in Pilatus’s hands than ever.</p></div>
-      <div class="g"><span class="gn">02 · WHAT IT ASKS FOR</span><p><b>One customer record that follows the aircraft</b>, not the org chart — and measurement of the promises advisers already make.</p></div>
-      <div class="g"><span class="gn">03 · WHERE TO START</span><p><b>One civil service centre, one sponsor, one baseline.</b> Test whether promised updates reduce status chasing; expand only on comparable evidence.</p></div>
-    </div>
-  </div>
-</section>
-
-<nav id="route" aria-label="Contents by chapter">
-  <div class="wrap">
-    <div class="routeHead">
-      <p class="kicker"><b>Contents</b> · nine chapters</p>
-      <p class="mut" style="font-size:13px">Read straight through, or jump to the decision you are part of.</p>
-    </div>
-    <div class="routeGrid">
-      <a href="#status"><span class="rn">01</span><span class="rt">Where Pilatus stands</span><span class="rd">What 2025 did to sales, margin and the mix.</span></a>
-      <a href="#strategy"><span class="rn">02</span><span class="rt">Closer to the customer</span><span class="rd">Five moves that put Pilatus nearer the journey.</span></a>
-      <a href="#journey"><span class="rn">03</span><span class="rt">One journey, five moments</span><span class="rd">Follow an operator from enquiry to the next aircraft.</span></a>
-      <a href="#measure"><span class="rn">04</span><span class="rt">The second call, measured</span><span class="rd">A promise rate, a chase rate, and where they mislead.</span></a>
-      <a href="#record"><span class="rn">05</span><span class="rt">A record built for aircraft</span><span class="rd">One aircraft, continuous across operators.</span></a>
-      <a href="#value"><span class="rn">06</span><span class="rt">The value I would add</span><span class="rd">Four hypotheses and what I would not do first.</span></a>
-      <a href="#days"><span class="rn">07</span><span class="rt">The first 90 days</span><span class="rd">One sponsor, one baseline, one gate at a time.</span></a>
-      <a href="#limits"><span class="rn">08</span><span class="rt">What the record cannot say</span><span class="rd">Assumptions, limits and open questions.</span></a>
-      <a href="#sources"><span class="rn">09</span><span class="rt">Sources and method</span><span class="rd">Where every number comes from.</span></a>
-    </div>
-  </div>
-</nav>
+</div></nav>
 
 <!-- ============================================================ 01 STATUS -->
 <section class="chapter" id="status" aria-labelledby="statusTitle">
   <div class="wrap">
     <header class="chapHead">
-      <p class="kicker"><b>01</b> / 09 · Where Pilatus stands</p>
-      <h2 id="statusTitle">A smooth departure, a turbulent flight, a solid landing.</h2>
-      <p class="lede">In 2025 Pilatus sold more and earned less. Sales rose 2.4% to CHF 1,672 million while EBIT fell 30.0% to CHF 170 million. The company names the causes plainly: US tariffs that moved from zero to 10 to 39 and back to zero, a weaker dollar, supply disruption — and CHF 19 million more spent on research. It still calls the year a solid performance, and the order book agrees: CHF 2,958 million at year end, CHF 41 million higher than 2024. <a class="src" href="#src-01">01</a><a class="src" href="#src-02">02</a></p>
+      <p class="kicker"><b>03</b> / 11 · Why Pilatus, why now</p>
+      <h2 id="statusTitle">Sales rose. Earnings fell. The mix changed.</h2>
+      <p class="lede">In 2025 Pilatus reported higher revenue and lower operating earnings. Sales rose 2.4% to CHF 1,672 million while EBIT fell 30.0% to CHF 170 million. The company names the causes plainly: US tariffs that moved from zero to 10 to 39 and back to zero, a weaker dollar, supply disruption — and CHF 19 million more spent on research. It still calls the year a solid performance, and the order book agrees: CHF 2,958 million at year end, CHF 41 million higher than 2024. <a class="src" href="#src-01">01</a><a class="src" href="#src-02">02</a></p>
     </header>
-
-    <div class="prose">
-      <p>The delivery count tells the same story in units: 147 aircraft against 153 the year before — 82 PC-12s, 50 PC-24s, 14 PC-21s and the first PC-7 MKX. Against that, orders received fell 14.8% to CHF 1,869 million, and the payroll grew by 352 full-time equivalents to 3,678. A company adding people and research while revenue crawls and earnings fall is a company choosing its future over its quarter. <a class="src" href="#src-01">01</a></p>
-      <p>Two pairs of numbers are worth keeping apart before reading any customer measure. <b>EBIT and net profit are different measures</b>, and EBIT before R&amp;D is a third. And an <b>order book is contracted future business</b>: when the cash arrives depends on payment terms and performance. Neither is a customer satisfaction score, and neither should be managed as one. <a class="src" href="#src-01">01</a></p>
-    </div>
+    <p class="prose">Pilatus delivered 147 aircraft in 2025. Neither deliveries nor the order book measure customer satisfaction. The changing share of each business matters because a group score can shift even if nobody’s experience changes. <a class="src" href="#src-01">01</a></p>
 
     <figure class="exhibit" id="ex-scoreboard" aria-labelledby="sbTitle">
       <div class="exhead">
@@ -233,7 +209,7 @@
           <p class="exfoot" style="margin-top:10px">Europe added <b>CHF 89m</b>; the Americas added CHF 25m and edged up 0.4 points. Asia fell CHF 39m and Australia CHF 38m. <a class="src" href="#src-01">01</a></p>
         </div>
       </div>
-      <p class="exfoot"><b>The customer consequence.</b> Report each business separately before any combined score. A change in the proportion of responses from government programmes can move a group satisfaction number even if neither group’s experience changed — the next exhibit is the arithmetic. <a class="src" href="#src-01">01</a></p>
+      <p class="exfoot"><b>The customer consequence.</b> Report each business separately before any combined score. A change in the proportion of responses from government programmes can move a group satisfaction number even if neither group’s experience changed — see the mix experiment below. <a class="src" href="#src-01">01</a></p>
       <details class="explain"><summary>Why this is a measurement problem before it is a sales story</summary><div class="inner">
         <p>When the mix moves this much in a single year, any group-level customer score becomes ambiguous: is the change the experience or the weighting? The same question applies to response rates, to regions, and to the new entities (Air Alliance, Pilatus Aircraft USA Ltd) that have joined the reporting perimeter.</p>
       </div></details>
@@ -321,42 +297,17 @@
       <div class="sideNote">
         <p class="kicker"><b>Public record</b></p>
         <h3>What the record does not measure</h3>
-        <p>The annual report has no public customer satisfaction, service-contact or retention figures. That is not a criticism; most OEMs do not publish them. It does mean that any claim about the customer journey has to be built from the inside — one centre, one baseline at a time.</p>
+        <p>The annual report has no public customer satisfaction, service-contact or retention figures. It does mean that any claim about the customer journey has to be built from the inside — one centre, one baseline at a time.</p>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ============================================================ 02 STRATEGY -->
-<section class="chapter" id="strategy" aria-labelledby="strategyTitle">
-  <div class="wrap">
-    <header class="chapHead">
-      <p class="kicker"><b>02</b> / 09 · What the strategy asks for</p>
-      <h2 id="strategyTitle">An aircraft maker buying its way closer to the journey.</h2>
-      <p class="lede">Pilatus describes a dual strategy: Business Aviation and Government Aviation, so that a shock in one can be absorbed by the other. Since the start of 2026 it has also been reshaping who delivers the journey itself. The direction across the moves is vertical integration — owning more of the customer’s experience, not just more factories. <a class="src" href="#src-01">01</a><a class="src" href="#src-03">03</a><a class="src" href="#src-04">04</a></p>
-    </header>
-
-    <div class="prose">
-      <p>The public record names five moves. Each is small enough to describe in a paragraph, and together they change the data question: when the same company owns sales, delivery, training, maintenance and flight operations across more markets, the customer record becomes a company-level asset. It also becomes a governance problem — which is what the role is for.</p>
-    </div>
+    <header id="strategy" class="chapHead subhead"><p class="kicker">03 · Strategy</p><h2 id="strategyTitle">Who owns the next update?</h2>
+    <p class="lede">Consolidating the US business and bringing Air Alliance into the group put more of the relationship within reach. Whether the information travels with it is a separate question. <a class="src" href="#src-03">03</a><a class="src" href="#src-04">04</a><a class="src" href="#src-16">16</a></p></header>
 
     <div class="explorer" id="moves" aria-label="Strategy moves explorer">
       <div class="exList" id="moveList" role="group" aria-label="Choose a strategic move"></div>
       <div class="exBody" id="movePanel" aria-live="polite"></div>
     </div>
-    <p class="exfoot">Sources for every move are linked in chapter 09. <a class="src" href="#src-01">01</a><a class="src" href="#src-03">03</a><a class="src" href="#src-04">04</a><a class="src" href="#src-05">05</a><a class="src" href="#src-06">06</a><a class="src" href="#src-07">07</a><a class="src" href="#src-13">13</a></p>
-
-    <div class="cols2">
-      <div class="sideNote">
-        <p class="kicker"><b>Inference</b></p>
-        <h3>The direction of travel</h3>
-        <p>Pilatus is not only selling aircraft in more places; it is taking ownership of the moments after the sale — handover, training, maintenance, operations. Those are the moments that generate the everyday data, and the moments where a second call is born.</p>
-      </div>
-      <div class="sideNote">
-        <p class="kicker"><b>Public record</b></p>
-        <h3>What the moves have in common</h3>
-        <p>Each brings a customer relationship that used to be mediated by a partner inside the Pilatus brand: a US dealer, a German sales-and-service centre, a Spanish production site. The common promise is “one brand, one experience”.</p>
-      </div>
-    </div>
+    <p class="exfoot">Selected evidence · <a class="src" href="#src-08">08</a><a class="src" href="#src-10">10</a><a class="src" href="#src-12">12</a><a class="src" href="#src-14">14</a><a class="src" href="#src-16">16</a> <a class="src" href="#src-01">01</a><a class="src" href="#src-03">03</a><a class="src" href="#src-04">04</a><a class="src" href="#src-05">05</a><a class="src" href="#src-06">06</a><a class="src" href="#src-07">07</a><a class="src" href="#src-13">13</a></p>
+    <p class="prose"><b>My reading:</b> a shared definition is worth more than a shared dashboard if two service centres disagree about when an update was due.</p>
   </div>
 </section>

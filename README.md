@@ -1,59 +1,56 @@
-# The Second Call
+# The Second Call · Pilatus Aircraft
 
-**[Open the proposal →](https://rufinomartin.github.io/pilatus/)**
+## [Open the interactive case study →](https://rufinomartin.github.io/pilatus/)
 
-**When an operator calls a second time about the same issue, what did they need to know that we could have told them earlier?**
+**[https://rufinomartin.github.io/pilatus/](https://rufinomartin.github.io/pilatus/)**
 
-A public-source reading of Pilatus Aircraft Ltd after 2025, what its strategy asks of its customer data, and a 90-day proposal for the Customer Journey Data Strategy Manager role. Written as a piece of work for Pilatus managers, not as a study diary: every fact is dated and linked, every inference is labelled, and the worked examples are clearly fictional.
+Independent research by **Rufino Martin** · Data & AI Labs
 
-## Where to start
+A medical transport operator needs to schedule tomorrow’s crews. You promised an update by 15:00. At 14:50, the parts team still can’t confirm dispatch. **What do you tell the operator?**
 
-- [The opening](https://rufinomartin.github.io/pilatus/#top) — the question, the promise gap and the reading key.
-- [Where Pilatus stands](https://rufinomartin.github.io/pilatus/#status) — 2025 in ten indicators, the mix shift, the EBIT bridge, and why a score can move when nobody does.
-- [Closer to the customer](https://rufinomartin.github.io/pilatus/#strategy) — five 2026 moves, from North America to Air Alliance to the digital core.
-- [One journey, five moments](https://rufinomartin.github.io/pilatus/#journey) — enquiry to the next aircraft; three different customers.
-- [The second call, measured](https://rufinomartin.github.io/pilatus/#measure) — a promise rate, a chase rate, and three ways they mislead.
-- [A record built for aircraft](https://rufinomartin.github.io/pilatus/#record) — eight tables; the serial number stays, the operator changes.
-- [The value I would add](https://rufinomartin.github.io/pilatus/#value) — four hypotheses and what I would not do first.
-- [The first 90 days](https://rufinomartin.github.io/pilatus/#days) — a plan and a decision fork: where should the first pilot go?
-- [Limits](https://rufinomartin.github.io/pilatus/#limits) and [sources](https://rufinomartin.github.io/pilatus/#sources).
+This case study proposes a 90-day trial at one service centre. The idea is to give operators time to make decisions, even when a part is still missing. The test is whether they need to chase fewer updates without moving the burden onto advisers or losing cases from the data.
 
-## Read offline
+| Time | Start here | What you can do |
+| --- | --- | --- |
+| 90 seconds | [Read the decision brief](https://rufinomartin.github.io/pilatus/#brief) | See the request, the evidence needed to expand and the reasons to stop. |
+| 5 minutes | [Take the 14:50 decision](https://rufinomartin.github.io/pilatus/#case) | Wait, send an update or escalate. Follow the outcome into the records behind the metrics. |
+| About 22 minutes | [Explore the full study](https://rufinomartin.github.io/pilatus/#route) | Follow the argument from the public financial results to a service pilot and a two-year roadmap. |
 
-Download [index.html](./index.html) and open it in a modern browser. Styles, scripts and fonts are embedded; there are no external requests, trackers or cookies. No build, server, account or API key is required to read it.
+### A short walkthrough
 
-## What is inside
+1. In the [operator case](https://rufinomartin.github.io/pilatus/#case), choose **Wait for dispatch confirmation**. Then ask what happens if the operator has to chase twice more.
+2. Select **Trace this result to the records**. Three status contacts, two missed promises and one affected case tell different stories about workload and customer experience.
+3. Try the [handover test](https://rufinomartin.github.io/pilatus/#handover). The aircraft keeps its serial number. Should the new operator automatically receive an update promised to the previous one?
 
-| Chapter | Exhibits | What you can do |
-|---|---|---|
-| 01 Where Pilatus stands | 1–4 | Toggle absolute / % change; move the response mix and watch a group score move without anyone changing; read the EBIT bridge. |
-| 02 Closer to the customer | — | Select five strategic moves and see what each asks of customer data. |
-| 03 One journey, five moments | — | Step through five journey moments and three customer types. |
-| 04 The second call, measured | 5–6 | Recalculate the worked example; break it with contacts, case mix and a binomial tail. |
-| 05 A record built for aircraft | 7 | Pan, zoom and inspect eight tables; hand an aircraft to a new operator and see what each party may see. |
-| 06 The value I would add | 8 | Four falsifiable hypotheses; the role translated into plain work. |
-| 07 The first 90 days | 9–11 | Three gates, a decision fork with lit tributaries, and a reminder-versus-model comparison at equal workload. |
-| 08 What this cannot say | 12 | Seven assumptions, what a test cannot establish, questions to ask first. |
-| 09 Sources and method | — | 14 public sources, the arithmetic checks and the production notes. |
+### Inspect the reasoning
 
-## Evidence rules
+- [Measurement](https://rufinomartin.github.io/pilatus/#measure) · Change the assumptions. See how a perfect on-time rate can hide missing commitments.
+- [Data model](https://rufinomartin.github.io/pilatus/#model-explorer) · Inspect 11 tables and 12 relationships, including the original promise and its revisions.
+- [Pilot and roadmap](https://rufinomartin.github.io/pilatus/#days) · Decide what to test first, who owns the decision and when to stop.
+- [Prediction](https://rufinomartin.github.io/pilatus/#predict) · Compare a model with an oldest-first rule at the same review capacity. Try a scenario where the rule wins.
+- [Limits](https://rufinomartin.github.io/pilatus/#limits) and [16 sources](https://rufinomartin.github.io/pilatus/#sources) · Separate published facts, interpretation and fictional examples. [Research notes](./NOTES.md) include the calculations and verification record.
 
-Three labels run through the page: **Public record** (dated, linked, checkable), **Inference** (our reading), **Illustrative** (fictional numbers for worked examples). Figures are in Swiss francs as published. No internal Pilatus data, customer data or non-public material was used or sought. If a fact could not be established from the listed sources, the page says “not public” — not “does not exist”.
+### Run offline or reproduce the build
 
-## Build and check
+Download [index.html](./index.html) using **Download raw file** and open it in a modern browser. The page embeds its scripts, styles, graphics and fonts. It needs no server or account and makes no external requests to run. Choices are saved locally where supported. Use **Reset page state** in the footer for a fresh walkthrough.
 
-From the repository root, with Python 3.11+ and Node (for the JavaScript syntax check):
+From the repository root, with Python 3.11+ and Node.js:
 
 ```sh
-python3 -B src/build.py            # writes index.html from src/
-python3 -B tests/static_check.py   # 14 static checks: balance, ids, citations, no external subresources
+python3 -B src/build.py
+python3 -B tests/static_check.py
 node --check src/app.js && node --check src/data.js
 ```
 
-`src/` holds the editable parts: `shell.html`, `style.css`, `body_a.html`–`body_c.html`, `data.js`, `app.js`, the embedded fonts (`fonts.css`) and the assembler. The private working note that seeded the project is not tracked.
+Optional browser checks with [uv](https://docs.astral.sh/uv/) and Playwright:
 
-## Independence
+```sh
+uv run --no-project --with playwright python -m playwright install chromium --only-shell
+uv run --no-project --with playwright python -B tests/browser_check.py
+```
 
-An independent proposal by Rufino Martin, Data & AI Labs, 26 December 2026. It is not affiliated with, endorsed by or a publication of Pilatus Aircraft Ltd. Product names and trademarks belong to their owners and are used only to identify the company and its products. Illustrative examples use fictional numbers; none of those figures is Pilatus data.
+The editable source is in [`src/`](./src/). The `gh-pages` branch serves only the same `index.html` and `.nojekyll`.
 
-Rufino Martin · Data & AI Labs
+### Independence
+
+This is an independent, open-source research case study by Rufino Martin, based on publicly available information. It is **not affiliated with, commissioned by, endorsed by or published by Pilatus Aircraft Ltd.** The operator, service records and model outcomes are fictional. They do not describe Pilatus customers, internal systems or measured performance. The Pilatus name and logo identify the subject of the study. Trademarks and third-party assets belong to their respective owners and are not offered for reuse under a project licence.

@@ -64,7 +64,7 @@
 
   function initScroll() {
     var bar = $('#progress');
-    var ids = ['top', 'route', 'status', 'strategy', 'journey', 'measure', 'record', 'value', 'days', 'limits', 'sources'];
+    var ids = ["top", "brief", "case", "status", "journey", "measure", "record", "value", "days", "predict", "limits", "sources"];
     var navLinks = $$('.topnav a, #toc a');
     var ticking = false;
     function update() {
@@ -281,7 +281,7 @@
       } else {
         s += 'The case chase rate rises from <b>' + pct(rb, 1) + '</b> to <b>' + pct(ra, 1) + '</b> — <b>' + num(delta, 1) + ' percentage points</b> on ' + Math.abs(ca - cb) + ' more affected cases. ';
       }
-      s += 'On the capacity side, ' + calls + ' status calls avoided at ' + mins + ' minutes each release ' + (calls * mins) + ' minutes; after ' + extra + ' minutes of extra adviser work, net capacity is <b>' + signed(net, 0, ' minutes') + '</b>.';
+      s += 'Separately, assuming ' + calls + ' net calls avoided (not derived from cases) at ' + mins + ' minutes each release ' + (calls * mins) + ' minutes; after ' + extra + ' minutes of extra adviser work, net capacity is <b>' + signed(net, 0, ' minutes') + '</b>.';
       if (net < 0) s += ' The extra work outweighs the time released: the case is not yet there.';
       else if (net === 0) s += ' Time released exactly pays for the extra work — no gain claimed.';
       s += ' <span class="mut">Fictional numbers; change any input.</span>';
@@ -356,15 +356,8 @@
       var rb2 = $('#b1After').parentNode.querySelector('.rs');
       if (rb1) rb1.textContent = num(rb, 1) + ' chased cases per 100 × ' + a.toFixed(1);
       if (rb2) rb2.textContent = num(ra, 1) + ' chased cases per 100 × ' + b.toFixed(1);
-      var v;
-      if (after > before + 0.05) {
-        v = 'The case rate fell, but status contacts per 100 cases rose from <b>' + num(before, 1) + '</b> to <b>' + num(after, 1) + '</b>: each chased case now generates more contact. Four fewer affected cases do not tell us how many calls disappeared.';
-      } else if (after < before - 0.05) {
-        v = 'Status contacts per 100 cases fell from <b>' + num(before, 1) + '</b> to <b>' + num(after, 1) + '</b>. Fewer cases and fewer contacts agree — count the contacts anyway.';
-      } else {
-        v = 'Status contacts per 100 cases are unchanged at <b>' + num(before, 1) + '</b>. The case rate moved; the workload did not.';
-      }
-      $('#b1Verdict').innerHTML = v;
+      const direction = (x,y) => y > x + 1e-8 ? 'rose' : y < x - 1e-8 ? 'fell' : 'held steady';
+      $('#b1Verdict').textContent = `The case rate ${direction(rb,ra)} (${pct(rb,1)} → ${pct(ra,1)}); contacts per 100 cases ${direction(before,after)} (${num(before,1)} → ${num(after,1)}). Count actual contacts before claiming time back.`;
     }
     [b1a, b1b].forEach(function (i) { i.addEventListener('input', b1Update); });
     document.addEventListener('calcchange', b1Update);
@@ -390,7 +383,7 @@
       } else if (diff > 0.05) {
         v = 'Nothing changed for either kind of case, yet the overall rate rises from <b>' + pct(before, 1) + '</b> to <b>' + pct(after, 1) + '</b> — the mix moved it. Compare similar case types over the same window.';
       } else {
-        v = 'The mix is unchanged, so the overall rate is unchanged at <b>' + pct(before, 1) + '</b>. Here the headline reflects the two case types.';
+        v = 'The weighted rates coincide. Equal rates or equal weights can leave the overall rate unchanged at <b>' + pct(before, 1) + '</b>. Here the headline reflects the two case types.';
       }
       $('#b2Verdict').innerHTML = v;
     }
@@ -398,32 +391,50 @@
 
     /* 3 · could this be luck? */
     var b3n = $('#b3N'), b3o = $('#b3Obs'), b3b = $('#b3Base');
-    function b3Update() {
-      var n = +b3n.value;
-      b3o.max = String(n);
-      if (+b3o.value > n) b3o.value = n;
-      var k = +b3o.value, bp = +b3b.value / 100;
-      var tail = binomCdf(k, n, bp);
-      $('#b3NOut').textContent = String(n);
-      $('#b3ObsOut').textContent = String(k);
-      $('#b3BaseOut').textContent = b3b.value + '%';
-      $('#b3Tail').textContent = tail < 0.001 ? '< 0.1%' : pct(tail * 100, 1);
-      $('#b3TailSub').textContent = tail < 0.001 ? 'less than 1 in 1,000' : ('about 1 in ' + (tail > 0 ? Math.round(1 / tail) : '∞'));
-      $('#b3ObsRate').textContent = pct(n > 0 ? k / n * 100 : 0, 1);
-      var rsObs = document.getElementById('b3ObsRate').parentNode.querySelector('.rs');
-      if (rsObs) rsObs.textContent = k + ' of ' + n + ' cases';
-      var v;
-      if (tail < 0.05) {
-        v = 'If nothing had changed, a fall this large or larger would appear in about 1 in ' + Math.round(1 / tail) + ' groups of ' + n + ' cases. Unusual — but not proof: case mix and case type were not controlled.';
-      } else if (tail < 0.2) {
-        v = 'If nothing had changed, about 1 in ' + Math.round(1 / tail) + ' groups of ' + n + ' cases would show a fall this large or larger. With samples this small, extend the trial before drawing conclusions.';
-      } else {
-        v = 'A fall this size is common by chance (about 1 in ' + Math.round(1 / tail) + ' if nothing changed). Do not call it a result yet — extend the trial.';
-      }
-      $('#b3Verdict').innerHTML = v;
+    // Fisher lower tail conditional on the total number of chased cases.
+    function choose(n,k) {
+      if (k < 0 || k > n) return 0;
+      let result = 1;
+      for (let i=1; i<=Math.min(k,n-k); i++) result *= (n+1-i)/i;
+      return result;
     }
-    [b3n, b3o, b3b].forEach(function (i) { i.addEventListener('input', b3Update); });
-    b1Update(); b2Update(); b3Update();
+    function fisher(k,n) {
+      let sum = 0;
+      for (let i=0; i<=k; i++) sum += choose(k+10,i)*choose(n+30-k,n-i);
+      return Math.min(1,sum/choose(n+40,n));
+    }
+    let sampled = false;
+    function b3Update() {
+      const n = +b3n.value;
+      b3o.max = n;
+      const k = +b3o.value, base = sampled ? 25 : +b3b.value;
+      const tail = sampled ? fisher(k,n) : binomCdf(k,n,base/100);
+      $('#known').setAttribute('aria-pressed',!sampled);
+      $('#estimated').setAttribute('aria-pressed',sampled);
+      b3b.closest('.slider').hidden = sampled;
+      $('#b3NOut').textContent = n;
+      $('#b3ObsOut').textContent = k;
+      $('#b3BaseOut').textContent = base+'%';
+      $('#b3Tail').textContent = tail<.001 ? '< 0.1%' : (tail*100).toFixed(1)+'%';
+      $('#b3TailSub').textContent = sampled ? 'Fisher · equal rates, fixed margins' : 'Binomial · known rate '+base+'%';
+      $('#b3ObsRate').textContent = pct(100*k/n,1);
+      $('#b3ObsRate').parentNode.querySelector('.rs').textContent = `${k} of ${n} cases`;
+      const gap = 100*k-base*n;
+      $('#b3Verdict').textContent = `Observed rate ${gap>0?'above':gap<0?'below':'equal to'} ${base}%. ` +
+        (gap>=0 ? 'There is no observed reduction. This one-sided test only looks for decreases.' : 'This is a probability of data under the null, not the probability the pilot worked.') +
+        ' Both methods assume independent cases. Neither controls case mix, repeated operators or assignment bias.';
+    }
+    for (const id of ['known','estimated']) $('#'+id).onclick = () => {sampled=id==='estimated';b3Update();};
+    [b3n,b3o,b3b].forEach(i=>i.addEventListener('input',b3Update));
+    function coverage() {
+      const omitted=+$('#omit').value, log=60-omitted;
+      $('#omitOut').textContent=omitted;
+      $('#reported').textContent=pct(4800/log,1);
+      $('#coverage').textContent=pct(100*log/60,1);
+      $('#coverageVerdict').textContent=`48 of ${log} recorded promises kept. Only ${log} of 60 required commitments are visible. ${omitted?'The apparent gain comes entirely from omissions.':'All due updates are visible.'}`;
+    }
+    $('#omit').oninput=coverage;
+    coverage(); b1Update(); b2Update(); b3Update();
   }
 
   /* ------------------------------------------------------------ data model */
@@ -431,84 +442,75 @@
     var svg = $('#modelSvg');
     if (!svg || typeof DATA === 'undefined') return;
 
-    var parts = [];
-    parts.push('<title id="modelSvgTitle">Proposed customer record: eight tables</title>');
-    parts.push('<desc id="modelSvgDesc">Entity relationship diagram: organisation and contact connect to the operating relationship with aircraft, case, promise, portal task and feedback.</desc>');
-    DATA.relations.forEach(function (r) {
-      parts.push('<path class="rel" data-from="' + r.from + '" data-to="' + r.to + '" d="' + r.d + '"></path>');
-      parts.push('<text class="rellabel" data-from="' + r.from + '" data-to="' + r.to + '" x="' + r.lx + '" y="' + r.ly + '">' + r.label + '</text>');
-    });
-    DATA.entities.forEach(function (e) {
-      parts.push('<g class="ent" role="button" tabindex="0" data-entity="' + e.id + '" aria-pressed="false" aria-label="' + e.title + ' table">');
-      parts.push('<rect x="' + e.x + '" y="' + e.y + '" width="' + e.w + '" height="' + e.h + '" rx="8"></rect>');
-      parts.push('<text class="ehead" x="' + (e.x + 14) + '" y="' + (e.y + 20) + '">' + e.group + '</text>');
-      parts.push('<text class="etitle" x="' + (e.x + 14) + '" y="' + (e.y + 40) + '">' + e.title + '</text>');
-      e.fields.forEach(function (f, i) {
-        var y = e.y + 58 + i * 14.5;
-        parts.push('<text class="efield" x="' + (e.x + 14) + '" y="' + y + '"><tspan class="ekey">' + (f[1] ? '● ' : '· ') + '</tspan>' + f[0] + '</text>');
-      });
+    const tables = new Map(DATA.entities.map(e=>[e.id,e]));
+    const joins = new Map(DATA.relations.map((r,i)=>['link'+i,r]));
+    const selector = $('#schemaPick'), inspector = $('#modelInspector');
+    let current=store.get('entity','case');
+    const parts=['<title id="modelSvgTitle">Case-linked service model</title><desc id="modelSvgDesc">Select a table or a relationship. The same choices appear above the diagram.</desc>'];
+    for(const e of tables.values()) selector.add(new Option(e.id,e.id));
+    for(const [id,r] of joins){
+      const label=`${r.parent}.${r.key} → ${r.child}.${r.key}`;
+      selector.add(new Option(label,id));
+      parts.push(`<g class="edge" tabindex="0" role="button" data-pick="${id}" aria-label="${label}"><title>${label}</title><path class="rel" d="${r.path}"/><path class="hitLine" d="${r.path}"/></g>`);
+    }
+    for(const e of tables.values()) {
+      parts.push(`<g class="ent" role="button" tabindex="0" transform="translate(${e.x} ${e.y})" data-pick="${e.id}" data-entity="${e.id}" aria-label="${e.id}"><title>${e.summary}</title><rect width="244" height="156" rx="6"/><text class="etitle" x="12" y="23">${e.id}</text>`);
+      e.fields.forEach(([key,type],i)=>parts.push(`<text data-field="${key}" class="efield" x="12" y="${46+i*19}">${i?'·':'●'} ${key}</text><text class="ehead" x="231" y="${46+i*19}" text-anchor="end">${type}</text>`));
       parts.push('</g>');
-    });
-    parts.push('<g aria-hidden="true"><rect x="724" y="404" width="312" height="150" rx="8" fill="#0d1b29" stroke="#2b4358" stroke-dasharray="4 5"></rect>');
-    parts.push('<text class="ehead" x="740" y="426">HOW TO READ</text>');
-    parts.push('<text class="elegend" x="740" y="447"><tspan class="ekey">● </tspan>primary key · one row per record</text>');
-    parts.push('<text class="elegend" x="740" y="464">line — a relationship the model uses</text>');
-    parts.push('<text class="elegend" x="740" y="481">time-bounded: valid_from / valid_to</text>');
-    parts.push('<text class="elegend" x="740" y="498">a proposal — not Pilatus’s schema</text>');
-    parts.push('<text class="elegend" x="740" y="525" style="fill:#F5C05A">read with two rules: effective dates,</text>');
-    parts.push('<text class="elegend" x="740" y="541" style="fill:#F5C05A">and access verified per purpose</text>');
-    parts.push('</g>');
-    svg.innerHTML = parts.join('');
-
-    var ids = DATA.entities.map(function (e) { return e.id; });
-    var current = store.get('entity', 'aircraft');
-    if (ids.indexOf(current) < 0) current = 'aircraft';
-    var inspector = $('#modelInspector');
-
-    function renderInspector() {
-      var e = DATA.entities.filter(function (x) { return x.id === current; })[0];
-      var n = ids.indexOf(current) + 1;
-      inspector.innerHTML =
-        '<p class="ik">Table ' + n + ' of ' + DATA.entities.length + ' · ' + e.group + '</p>' +
-        '<h3>' + e.title + '</h3>' +
-        '<p>' + e.summary + '</p>' +
-        '<h4>Fields</h4><div class="fields">' + e.fields.map(function (f) {
-          return '<span class="f' + (f[1] ? ' pk' : '') + '">' + (f[1] ? '● ' : '') + f[0] + '</span>';
-        }).join('') + '</div>' +
-        '<h4>Rules</h4><ul>' + e.rules.map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ul>' +
-        '<p class="brk"><b>What breaks if this is wrong:</b> ' + e.breaks + '</p>';
     }
-    function select(id) {
-      if (ids.indexOf(id) < 0) return;
-      current = id;
-      store.set('entity', id);
-      $$('.ent', svg).forEach(function (g) { g.setAttribute('aria-pressed', String(g.getAttribute('data-entity') === id)); });
-      $$('.rel, .rellabel', svg).forEach(function (p) {
-        var on = p.getAttribute('data-from') === id || p.getAttribute('data-to') === id;
-        p.classList.toggle('hot', on);
+    parts.push('<g transform="translate(966 50)"><text class="etitle" y="0">C-27 / GUIDE</text><text y="30" class="efield">● Primary key</text><text y="52" class="efield">1 → n  Parent to children</text><text y="74" class="efield">Select a line to see scope.</text><text y="96" class="efield">A join grants no access.</text></g>');
+    svg.innerHTML=parts.join('');
+    $$('.edge',svg).forEach(g=>{
+      const path=$('.rel',g),length=path.getTotalLength();
+      for(const [offset,letter] of [[12,'1'],[length-12,'n']]){
+        const p=path.getPointAtLength(offset);
+        g.insertAdjacentHTML('beforeend',`<text class="rellabel" text-anchor="middle" x="${p.x}" y="${p.y+4}">${letter}</text>`);
+      }
+    });
+    function select(id,row='') {
+      if(!tables.has(id)&&!joins.has(id)) id='case';
+      current=id;selector.value=id;store.set('entity',id);
+      const rel=joins.get(id);
+      $$('[data-pick]',svg).forEach(g=>{
+        const key=g.dataset.pick, edge=joins.get(key);
+        g.setAttribute('aria-pressed',key===id);
+        g.classList.toggle('linked',!!edge && [edge.child,edge.parent].includes(id));
+        $$('[data-field]',g).forEach(t=>t.classList.toggle('joinKey',!!rel && [rel.parent,rel.child].includes(key) && t.dataset.field===rel.key));
       });
-      renderInspector();
+      if(rel){
+        const {parent,child,key,optional}=rel;
+        inspector.innerHTML=`<p class="ik">Relationship · ${optional?'optional':'required'} reference</p><h3>${parent} → ${child}</h3>
+        <p class="formula">${parent}.${key} → ${child}.${key}</p><p>One ${parent} can have 0…n ${child} rows. A child links to ${optional?'zero or one parent. The initial enquiry has no promise.':'exactly one parent.'}</p><h4>Illustrative keys</h4><p>${tables.get(parent).example} → ${tables.get(child).example}</p><p class="brk">${tables.get(child).rule} This link does not imply filter direction or grant access.</p>`;
+      }else{
+        const e=tables.get(id);
+        inspector.innerHTML=`<p class="ik">Table · proposed grain</p><h3>${e.id}</h3><p>${e.summary}</p><h4>Fields · primary key first</h4><div class="fields">${e.fields.map(([key,type],i)=>`<span class="f ${i?'':'pk'}">${key} · ${type}</span>`).join('')}</div><h4>${row?'Selected row · C-27':'Illustrative example'}</h4><p id="rowExample"></p><p class="brk">${e.rule}</p>${row?'<div class="next"><a href="#trace">← Back to the records</a><a href="#model-explorer">View in the diagram ↑</a></div>':''}`;
+        $('#rowExample').textContent=row||e.example;
+      }
     }
-    svg.addEventListener('click', function (e) {
-      var g = e.target.closest ? e.target.closest('.ent') : null;
-      if (g) select(g.getAttribute('data-entity'));
-    });
-    svg.addEventListener('keydown', function (e) {
-      if (e.key !== 'Enter' && e.key !== ' ') return;
-      var g = e.target.closest ? e.target.closest('.ent') : null;
-      if (g) { e.preventDefault(); select(g.getAttribute('data-entity')); }
-    });
+    selector.onchange=()=>select(selector.value);
+    $('#traceRows').onclick=event=>{
+      const a=event.target.closest('[data-inspect]');
+      if(a) select(a.dataset.inspect,[...a.closest('tr').cells].slice(0,4).map(td=>td.textContent).join(' · '));
+    };
+    document.addEventListener('casechange',()=>select(current));
+    function activate(e){
+      const g=e.target.closest('[data-pick]');
+      if(!g)return;
+      e.preventDefault();select(g.dataset.pick);
+    }
+    svg.addEventListener('click',activate);
+    svg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')activate(e);});
 
     var scroll = $('#modelScroll'), stage = $('#modelStage');
     var zoom = 1, userZoom = false;
     var zoomLabel = $('#modelZoomLabel');
     function applyZoom(z, keepCentre) {
-      z = Math.max(0.55, Math.min(2, z));
+      z = Math.max(0.1, Math.min(2, z));
       var prev = zoom;
       zoom = z;
-      stage.style.transform = 'scale(' + z + ')';
-      stage.style.width = (1060 * z) + 'px';
-      stage.style.height = (600 * z) + 'px';
+
+      stage.style.width = (1266 * z) + 'px';
+      stage.style.height = (646 * z) + 'px';
       if (zoomLabel) zoomLabel.textContent = Math.round(z * 100) + '%';
       if (keepCentre && scroll && prev > 0) {
         var cx = (scroll.scrollLeft + scroll.clientWidth / 2) / prev;
@@ -520,7 +522,7 @@
     function fit() {
       if (!scroll) return;
       userZoom = false;
-      var z = Math.min(1, Math.max(0.55, (scroll.clientWidth - 2) / 1060));
+      var z = Math.min(1, (scroll.clientWidth - 2) / 1266);
       applyZoom(z, false);
       scroll.scrollLeft = 0; scroll.scrollTop = 0;
     }
@@ -541,7 +543,7 @@
 
     var drag = null;
     scroll.addEventListener('pointerdown', function (e) {
-      if (e.button !== 0 || (e.target.closest && e.target.closest('.ent'))) return;
+      if (e.button !== 0 || e.pointerType==='touch' || e.target.closest('[data-pick]')) return;
       drag = { x: e.clientX, y: e.clientY, left: scroll.scrollLeft, top: scroll.scrollTop };
       scroll.classList.add('dragging');
       if (scroll.setPointerCapture) { try { scroll.setPointerCapture(e.pointerId); } catch (err) {} }
@@ -560,19 +562,19 @@
     function renderHandover() {
       var state = $('#handoverState'), grid = $('#handGrid'), btn = $('#handoverBtn');
       if (!state || !grid || !btn) return;
-      state.textContent = handed
-        ? 'Serial 3107 changed operator on 12 March 2026. The serial number, the history and the case IDs are unchanged; the right to see them is not.'
-        : 'Operator A owns and operates serial 3107. Operator B has just signed for it.';
-      btn.setAttribute('aria-pressed', String(handed));
-      btn.textContent = handed ? 'Put the aircraft back with Operator A' : 'Hand the aircraft to Operator B';
-      var cards = handed ? [
-        ['Operator A sees', 'History up to 12 March 2026. No access to cases opened after the handover.', true],
-        ['Operator B sees', 'Cases, promises and portal events from 12 March 2026 onward. Not A’s history.', true],
-        ['Audit & compliance see', 'The whole history, with the effective dates that separate the two relationships.', false]
+    state.textContent = handed
+        ? '12 March · 12:00 UTC. B takes over 3107. A’s operating role ends at this instant. Case C-27 stays open. Who receives P16?'
+        : 'Three days later · 12 March, 11:55 UTC. Case C-27 remains open. A further update P16 is due at 12:15 UTC, after the proposed transfer.';
+      btn.setAttribute('aria-pressed',String(handed));
+      btn.textContent=handed?'Rewind to before the transfer':'Transfer 3107 to Operator B';
+      const cards=handed ? [
+        ['A · prior operator','No new B case details. Historical commercial access depends on retained rights, not the serial number.',false],
+        ['B · current operator','Provide only permitted technical history through the authorised channel. No automatic access to A’s correspondence.',true],
+        ['HOLD · P16 recipient unresolved','Block automatic delivery. The service lead must verify the recipient, purpose and scope with the data owner. Keep 12:15 visible; record the review and never delay a safety escalation.',false]
       ] : [
-        ['Operator A sees', 'All cases, promises and portal events for the aircraft.', true],
-        ['Operator B sees', 'Nothing yet — no relationship exists until the handover is signed.', false],
-        ['Audit & compliance see', 'The same history through the relationship dates.', false]
+        ['A · current operator','The verified operations desk can see its own case. Recheck permissions at send time.',true],
+        ['B · pending','No access based on a future relationship.',false],
+        ['Service lead','Retain the original case and deadline. Prepare a handover review before sending P16.',false]
       ];
       grid.innerHTML = cards.map(function (c) {
         return '<div class="hand' + (c[2] ? ' cur' : '') + '"><h5>' + c[0] + '</h5><p>' + c[1] + '</p></div>';
@@ -789,6 +791,14 @@
     var curRule = store.get('airule', 'model');
     if (curRule !== 'model' && curRule !== 'rule') curRule = 'model';
 
+    const conditions = {
+      signal: [DATA.ai.modelOrder, 'The strongest warning signs still travel with the cases.'],
+      simple: [[0,1,2,4,5,6,8,9,10,11,13,14,15,16,17,19,20,22,23,24,3,7,12,18,21,26,30,33,36,39,25,27,28,29,31,32,34,35,37,38], 'A noisy proxy pushes routine work to the top. Does age alone do better?'],
+      drift: [[3,7,0,1,2,4,5,6,8,9,10,11,13,14,15,16,17,19,20,22,12,18,21,26,30,33,36,39,23,24,25,27,28,29,31,32,34,35,37,38], 'After a routing change, only the first two warnings still work well. Try 4, 10 and 20 flags.']
+    };
+    let market=store.get('market','signal');
+    if (!Object.hasOwn(conditions,market)) market='signal';
+    $$('[data-market]').forEach(b=>b.onclick=()=>{market=b.dataset.market;store.set('market',market);update();});
     var cells = [];
     for (var i = 0; i < DATA.ai.n; i++) {
       var c = document.createElement('span');
@@ -809,7 +819,10 @@
       var k = +flags.value;
       $('#aiFlagsOut').textContent = String(k);
       ruleBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-airule') === curRule)); });
-      var order = curRule === 'model' ? DATA.ai.modelOrder : DATA.ai.ruleOrder;
+      $$('[data-market]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.market===market));
+      $('#marketNote').textContent=conditions[market][1];
+      const prediction=conditions[market][0];
+      var order = curRule === 'model' ? prediction : DATA.ai.ruleOrder;
       var res = hitsFor(order, k);
       cells.forEach(function (cell, i) {
         cell.className = 'cell ' + (res.flagged[i] ? 'flagged' : 'unflagged') + (miss[i] ? ' miss' : ' ok');
@@ -819,17 +832,9 @@
       $('#aiHits').textContent = res.hits + ' of ' + total;
       $('#aiFp').textContent = String(fp);
       $('#aiMissed').textContent = String(total - res.hits);
-      var other = curRule === 'model' ? DATA.ai.ruleOrder : DATA.ai.modelOrder;
-      var oHits = hitsFor(other, k).hits;
-      var v;
-      if (curRule === 'model') {
-        if (res.hits > oHits) v = 'At ' + k + ' flags a day, the model catches <b>' + res.hits + ' of ' + total + '</b> missed updates against <b>' + oHits + '</b> for the oldest-first rule. Worth a silent trial — not proof.';
-        else if (res.hits === oHits) v = 'At ' + k + ' flags a day, the model catches <b>' + res.hits + '</b> — no better than the oldest-first rule. It has not earned a trial here.';
-        else v = 'At ' + k + ' flags a day, the model catches <b>' + res.hits + '</b> against <b>' + oHits + '</b> for the oldest-first rule. Worse: retire it.';
-      } else {
-        v = 'The oldest-first rule catches <b>' + res.hits + ' of ' + total + '</b> at ' + k + ' flags a day. That is the bar the model has to clear — at the same workload, not in a slide.';
-      }
-      $('#aiVerdict').innerHTML = v;
+      const m=hitsFor(prediction,k).hits, r=hitsFor(DATA.ai.ruleOrder,k).hits;
+      $('#aiVerdict').textContent=`At ${k} flags: model ${m} / ${total}, oldest first ${r} / ${total}. `+
+        (m>r?'Test silently. Identifying a miss has not prevented it.':m===r?'Tie. Keep the simpler rule.':'Oldest first wins. Retire or revise the model before use.');
       store.set('aiflags', k);
     }
     ruleBtns.forEach(function (b) {
@@ -845,6 +850,93 @@
     update();
   }
 
+  // All branches share the same events through 14:50. Never infer a chase
+  // from an overdue promise: it must be present as its own incoming row.
+  function initCase() {
+    const scenarios = {
+      wait: {
+        title:'Wait · the desk calls at 15:27',
+        rows:[['I3','15:27','inbound status','Has the part shipped?'],['I4','15:35','operator update','No dispatch confirmation. Keep the backup option open.']],
+        meaning:'The desk has to interrupt its planning to ask. The adviser handles a chase and a late reply. The actual availability of the aircraft is still unknown.'
+      },
+      update: {
+        title:'Update · the desk hears at 14:55',
+        rows:[['I3','14:55','operator update','Dispatch is not confirmed. I own the follow-up with Parts. Please keep your backup option open.']],
+        meaning:'One proactive message gives the desk a basis for keeping a backup crew available. No chase appears in this example. Ask the operator whether the message actually helped.'
+      },
+      escalate: {
+        title:'Escalate · the deadline passes in silence',
+        rows:[['N2','14:52','internal','Shift lead asked to confirm ownership.'],['R1','14:57','revision','Internal target moved to 15:30. Original deadline retained.'],['I3','15:12','operator update','I have taken over the case. Dispatch remains unconfirmed.']],
+        meaning:'The lead resolves ownership. The desk still waits beyond 15:00. No chase is recorded, but the original commitment was missed. Escalate and communicate in parallel when authorised.'
+      }
+    };
+    const start=[['C-27','09:10','case','Parts enquiry · operator A · aircraft 3107'],['I1','09:10','inbound request','Can we plan tomorrow’s crews?'],['I2','09:35','outbound','Adviser accepts case and sets update time.'],['P15','09:35','promise','Update due by 15:00, Zurich time.','15:00'],['N1','13:40','internal','Dispatch not confirmed.']];
+    const repeatButton=$('#repeatChase');
+    const extraRows=[['P50','15:35','promise','Next update due by 15:50, Zurich time.','15:50'],
+      ['I5','15:54','inbound status','Phone · Any confirmation yet?',null,'P50'],
+      ['I6','15:59','inbound status','Email · We need an answer for scheduling.',null,'P50']];
+    function render(id,extend=false) {
+      const chosen=Object.hasOwn(scenarios,id) ? scenarios[id] : null;
+      const repeat=id==='wait' && extend===true;
+      repeatButton.hidden=id!=='wait';
+      repeatButton.setAttribute('aria-pressed',repeat);
+      repeatButton.textContent=repeat?'Return to the single chase':'What if they have to ask twice more?';
+      $('#repeatNote').hidden=!repeat;
+      store.set('repeat',repeat);
+      store.set('decision',chosen?id:null);
+      $$('[data-action]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.action===id));
+      $('#caseAfter').hidden=!chosen;
+      let totals='';
+      if(chosen){
+        const rows=[...start,...chosen.rows,...(repeat?extraRows:[])].map(([key,time,kind,note,due=null,ref])=>({
+          key,caseId:'C-27',time,kind,note,due,
+          promise:ref||(['operator update','revision','inbound status'].includes(kind)?'P15':null)}));
+        const due=rows.filter(r=>r.due && r.due<='16:00');
+        const kept=due.filter(r=>rows.some(x=>x.promise===r.key && x.kind==='operator update' && x.time<=r.due));
+        const chases=rows.filter(r=>r.kind==='inbound status');
+        totals=`${kept.length}/${due.length} · ${new Set(chases.map(r=>r.caseId)).size} · ${chases.length}`;
+        $('#caseOutcome').innerHTML=`<h3>${chosen.title}</h3><blockquote>“${chosen.rows.at(-1)[3]}”</blockquote><p>${chosen.meaning}</p>`;
+        $('#traceRows').innerHTML='<div class="tblwrap"><table class="tbl"><thead><tr><th>Row</th><th>Local</th><th>Event</th><th>Record · C-27</th><th>Inspect</th></tr></thead><tbody>'+rows.map(r=>{
+          const table=r.due?'promise':r.kind==='revision'?'promise_revision':r.kind==='case'?'case':'interaction';
+          return `<tr><td class="mono">${r.key}</td><td>${r.time}</td><td>${r.kind}</td><td>${r.note} ${r.promise?' · '+r.promise:''}</td><td><a href="#modelInspector" data-inspect="${table}">${table} →</a></td></tr>`;
+        }).join('')+'</tbody></table></div>';
+      } else {
+        $('#caseOutcome').textContent='';
+        $('#traceRows').innerHTML='<a href="#case">Choose what to do at 14:50 to reveal the records →</a>';
+      }
+      $('#caseTotals').textContent=totals;
+      document.dispatchEvent(new Event('casechange'));
+      const summary=chosen? `${chosen.title}. On time / due · chased cases · chase contacts: ${totals}` : 'C-27 is paused at 14:50.';
+      $('#traceSummary').textContent=summary;
+      $$('.contextCase').forEach(e=>{e.innerHTML=`<a href="${chosen?'#trace':'#case'}">C-27 · illustrative →</a> ${summary} ` +
+        (e.closest('#predict')?'Would a warning at 14:50 have left enough time to act? The cohort below is separate.':'');});
+    }
+    $('#serviceLink').onclick=()=>$('#stageList [data-stage="service"]').click();
+    $$('[data-action]').forEach(b=>b.onclick=()=>render(b.dataset.action));
+    $('#rewind').onclick=()=>render(null);
+    repeatButton.onclick=()=>render('wait',repeatButton.getAttribute('aria-pressed')!=='true');
+    render(store.get('decision',null),store.get('repeat',false));
+  }
+
+  function initDecisions() {
+    for(const kind of ['lens','horizon','conflict']){
+      const buttons=$$(`[data-${kind}]`);
+      function set(n){
+        if(!Number.isInteger(n)||!buttons[n]) n=0;
+        store.set(kind,n);
+        buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
+        $$(`#${kind}Result [data-view]`).forEach((v,i)=>v.hidden=i!==n);
+        if(kind==='horizon') {
+          const count=[2,3,5,6][n];
+          $$('#deps li').forEach((li,i)=>li.classList.toggle('needed',i<count));
+          $('#depNote').textContent='Highlighted: capabilities to demonstrate by this horizon, not current maturity. Permission and an accountable owner are mandatory from day one. Cross-system use requires a fresh check.';
+        }
+      }
+      buttons.forEach((b,i)=>b.onclick=()=>set(i));
+      set(store.get(kind,0));
+    }
+  }
+
   function init() {
     initHeader();
     initScroll();
@@ -857,6 +949,8 @@
     initModel();
     initFork();
     initAI();
+    initDecisions();
+    initCase();
     document.documentElement.setAttribute('data-ready', 'true');
   }
 

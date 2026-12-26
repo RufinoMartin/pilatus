@@ -12,7 +12,7 @@ const DATA = {
         "17 April 2026 — groundbreaking on a US$50 million Broomfield facility: a customer delivery centre where owners configure and personalise their PC-12 or PC-24, plus expanded engineering and seat processing; more than 50 new jobs.",
         "January 2026 — construction starts on the Sales, Service and Assembly Center in Sarasota, Florida. A Broomfield customer experience centre extension is in the pipeline."
       ],
-      journey: "Delivery and onboarding become Pilatus-owned moments in the largest market (46.4% of 2025 sales). A new owner configures an aircraft and takes it home in the same place — and four US sites now serve one customer.",
+      journey: "Delivery and onboarding become Pilatus-owned moments in the US. The wider Americas region represented 46.4% of 2025 sales. The planned facility would bring configuration and delivery together — and four US sites now serve one customer.",
       data: "One customer identity across four sites; configuration and delivery events; a single view of who owns or operates which serial number. Harmonised systems are the precondition.",
       unknown: "How the combined US entity records customer data today, and which systems were harmonised first, is not public.",
       stages: ["Delivery", "Onboarding", "After-sales"]
@@ -21,8 +21,8 @@ const DATA = {
       id: "europe", num: "02", label: "Europe aftermarket", title: "Own the European aftermarket",
       sub: "Air Alliance comes inside the brand",
       record: [
-        "1 April 2026 — Pilatus acquired Air Alliance GmbH, an authorised Pilatus Sales & Service Center since 2014 for the PC-12 and PC-24 in Germany and Austria. Founded 1993: sales, maintenance, a flight training school, aircraft management and an AOC; about 120 employees, all retained; René Petersen stays as CEO.",
-        "Unicair — Air Alliance’s global ambulance-flight subsidiary — is not part of the acquisition and remains independent. Closing is subject to the usual regulatory approvals and the German Federal Aviation Authority.",
+        "1 April 2026 — Pilatus announced an agreement to acquire Air Alliance GmbH, an authorised Pilatus Sales & Service Center since 2014 for the PC-12 and PC-24 in Germany and Austria. Founded 1993: sales, maintenance, a flight training school, aircraft management and an AOC; about 120 employees, retention announced; René Petersen stays as CEO.",
+        "Unicair — Air Alliance’s global ambulance-flight subsidiary — is not part of the acquisition and remains independent. The April release made closing conditional on approvals. Air Alliance now confirms group membership; the exact closing date is not established here.",
         "Europe added CHF 89 million of sales in 2025 (29.6% → 34.2% of total). The Seville subsidiary (75 employees) and the integrated Emmen site (232) extend the footprint."
       ],
       journey: "The same company now touches the operator from enquiry through maintenance, training and commercial operations in Germany and Austria — the whole value chain, by the company’s own description.",
@@ -35,8 +35,8 @@ const DATA = {
       sub: "PC-12 PRO, PC-7 MKX, PC-21 Next Level, PC-24",
       record: [
         "PC-12 PRO — launched 14 March 2025 with a Garmin-based Advanced Cockpit Environment; first deliveries autumn 2025; simulator certified 15 April 2026. Orders include 13 for the Royal Flying Doctor Service (Aug 2025; first aeromedical delivered 4 March 2026) and 12 for Life Flight Network (10 March 2026).",
-        "PC-7 MKX — 49 aircraft sold to the Netherlands (8), France (23) and Belgium (18); the first production aircraft flew in September 2026; first deliveries planned for 2027. Pilatus calls the basic configuration fully certified.",
-        "PC-21 Next Level — Indonesia is the launch customer for 12 aircraft, deliveries from 2029, unveiling early 2027; the twelfth PC-21 user. The PC-24 adds 12 aircraft for Indonesia (30 March 2026) and three for the French Navy."
+        "PC-7 MKX — 49 aircraft sold to the Netherlands (8), France (23) and Belgium (18); the group’s 2025 figures also include one PC-7 MKX. The orders and annual delivery count are distinct.",
+        "PC-21 Next Level — Indonesia is the launch customer for 12 aircraft, deliveries from 2029, unveiling early 2027; the twelfth PC-21 user. The PC-24 adds 12 aircraft for Indonesia (30 March 2026)."
       ],
       journey: "New fleets create multi-year, multi-aircraft relationships: training systems, simulators and support contracts arrive with the aircraft. A fleet is an account, not a transaction.",
       data: "Fleet-level relationships (an operator with many serial numbers), configuration, training devices and contract commitments; the same mission-based segmentation across all four aircraft families.",
@@ -129,118 +129,44 @@ const DATA = {
   ],
 
   entities: [
-    {
-      id: "organisation", title: "organisation", group: "CUSTOMER", x: 24, y: 24, w: 258, h: 150,
-      fields: [["org_id", 1], ["legal_name", 0], ["country", 0], ["org_type", 0], ["programme_flag", 0]],
-      summary: "A legal entity the customer relationship is with: owner, operator, lessor or authority. One organisation can play several roles on different aircraft.",
-      rules: [
-        "An organisation can own an aircraft that another organisation operates.",
-        "Programme commitments are contract terms, not marketing permissions.",
-        "Keep every organisation’s history; mergers and renames add rows, they do not delete them."
-      ],
-      breaks: "If you collapse “Air Alliance”, “Pilatus” and a renamed operator into one name, consent and history collide. Keep org_id and the role in the relationship."
-    },
-    {
-      id: "operating_relationship", title: "operating_relationship", group: "CUSTOMER · TIME", x: 352, y: 24, w: 300, h: 150,
-      fields: [["relationship_id", 1], ["aircraft_serial", 0], ["org_id", 0], ["role", 0], ["valid_from", 0], ["valid_to", 0]],
-      summary: "Who owns, operates or maintains an aircraft, and when. This is the table that lets everything else be true at a point in time.",
-      rules: [
-        "Time-bounded: valid_from / valid_to. “Today’s operator” is derived, never overwritten.",
-        "An aircraft can change operators while its serial number stays the same.",
-        "One owner and one operator can be different organisations."
-      ],
-      breaks: "Overwriting org_id on the aircraft loses who was responsible last year — and breaks every access rule built on it."
-    },
-    {
-      id: "aircraft", title: "aircraft", group: "ASSET", x: 724, y: 24, w: 312, h: 150,
-      fields: [["serial_number", 1], ["registration", 0], ["model", 0], ["configuration", 0], ["delivery_date", 0]],
-      summary: "The airframe — the one thing that persists through every operator. PC-12, PC-24, PC-21 and PC-7 MKX share the table; model is a field, not a table.",
-      rules: [
-        "serial_number is the durable key; registration and operator change.",
-        "Model and configuration belong to the aircraft, not to the customer.",
-        "Aircraft data signals, if any, attach here — with a permission record."
-      ],
-      breaks: "A registration-based key breaks when the aircraft is re-registered. A customer-based key breaks when it is sold."
-    },
-    {
-      id: "contact", title: "contact", group: "CUSTOMER", x: 24, y: 214, w: 258, h: 150,
-      fields: [["contact_id", 1], ["org_id", 0], ["role", 0], ["language", 0], ["purpose_consent", 0]],
-      summary: "A person at an organisation, in a role: pilot, mechanic, operations desk, procurement, instructor. Roles change more slowly than job titles.",
-      rules: [
-        "Role and permission decide what a contact sees, not the person’s name.",
-        "Consent is recorded per purpose and dated.",
-        "A shared operations inbox is a role, not a person."
-      ],
-      breaks: "A shared inbox without a role loses who agreed to what. A contact who leaves takes their login with them; the role stays."
-    },
-    {
-      id: "case", title: "case", group: "SERVICE", x: 352, y: 214, w: 300, h: 150,
-      fields: [["case_id", 1], ["aircraft_serial", 0], ["org_id_at_case_time", 0], ["contact_id", 0], ["channel", 0], ["opened_utc", 0], ["owner", 0]],
-      summary: "One interaction: a question, an issue or a request. The organisation is recorded as it was when the case opened.",
-      rules: [
-        "One row per interaction; the originating organisation is recorded at case time.",
-        "A former operator must never receive the new operator’s case details.",
-        "Store timestamps in UTC; display local time in messages."
-      ],
-      breaks: "A single “current customer” field on the case rewrites history when the aircraft is sold — and leaks the new operator’s case list to the old one."
-    },
-    {
-      id: "promise", title: "promise", group: "SERVICE", x: 724, y: 214, w: 312, h: 150,
-      fields: [["promise_id", 1], ["case_id", 0], ["item", 0], ["due_original", 0], ["due_current", 0], ["sent_utc", 0], ["staff_owner", 0]],
-      summary: "One promised update: what was promised, by when, whether it was sent, by whom. This table is the heart of the promise rate.",
-      rules: [
-        "One row per promised update; the original deadline is preserved; a postponement adds a version.",
-        "sent time is stored in UTC and shown in local time to the customer.",
-        "Every promise has a staff owner and a source."
-      ],
-      breaks: "Editing the deadline erases the promise that was broken; the reports then flatter the team."
-    },
-    {
-      id: "portal_task", title: "portal_task", group: "DIGITAL", x: 352, y: 404, w: 300, h: 150,
-      fields: [["task_id", 1], ["contact_id", 0], ["aircraft_serial", 0], ["task_name", 0], ["started_utc", 0], ["completed_utc", 0]],
-      summary: "A defined task a person completes in the customer portal, such as confirming a delivery document or completing an onboarding step.",
-      rules: [
-        "Measure task completion, not logins.",
-        "A failed attempt should trigger assistance, not a black mark.",
-        "One task, one success condition, agreed with the operator."
-      ],
-      breaks: "Login counts say little about readiness. A login is not a completed task."
-    },
-    {
-      id: "feedback", title: "feedback", group: "VOICE", x: 24, y: 404, w: 258, h: 150,
-      fields: [["feedback_id", 1], ["org_id", 0], ["contact_role", 0], ["source", 0], ["theme", 0], ["recorded_at", 0], ["consent_to_contact", 0]],
-      summary: "What the customer said, in their own words, at a moment: survey, interview, complaint or account review.",
-      rules: [
-        "Tie feedback to a role and a period, not a person’s identity.",
-        "Consent to contact is stored with the feedback.",
-        "Keep the original words; themes are an interpretation."
-      ],
-      breaks: "Free-text comments copied into marketing without consent — or themes that quietly rewrite what the customer said."
-    }
+    {"id": "organisation", "x": 30, "y": 20, "fields": [["org_id", "key"], ["name", "text"], ["region", "text"]], "example": "Operator A", "summary": "One legal entity, regardless of how many aircraft it owns or operates.", "rule": "Do not merge counterparties on matching display names."},
+    {"id": "operating_relationship", "x": 342, "y": 20, "fields": [["relationship_id", "key"], ["org_id", "key"], ["aircraft_serial", "key"], ["role", "text"], ["valid_from", "UTC"], ["valid_to", "UTC"]], "example": "RA · A · 3107 · operator", "summary": "One role on one aircraft for a bounded period. Owner and operator can differ.", "rule": "Use [from, to) at event time. Quarantine unexpected overlaps rather than guessing."},
+    {"id": "aircraft", "x": 654, "y": 20, "fields": [["aircraft_serial", "key"], ["model", "text"], ["registration", "text"], ["configuration", "text"]], "example": "3107 · PC-12", "summary": "One airframe. Validate serial uniqueness across model families before adopting this key.", "rule": "Registration and current operator can change. Preserve configuration history separately where needed."},
+    {"id": "contact", "x": 30, "y": 245, "fields": [["contact_id", "key"], ["org_id", "key"], ["role", "text"], ["language", "text"]], "example": "D1 · A · operations desk", "summary": "One authorised contact point in an organisation. A desk is not an individual.", "rule": "Revalidate the role before disclosure; a working mailbox alone proves nothing."},
+    {"id": "case", "x": 342, "y": 245, "fields": [["case_id", "key"], ["relationship_id", "key"], ["contact_id", "key"], ["opened_utc", "UTC"], ["owner", "text"], ["eligible", "bool"]], "example": "C-27 · RA · D1", "summary": "One issue or request, potentially many calls, notes and commitments.", "rule": "Freeze eligibility at intake. Check the contact’s organisation against the relationship at opening."},
+    {"id": "promise", "x": 654, "y": 245, "fields": [["promise_id", "key"], ["case_id", "key"], ["due_original", "UTC"], ["staff_owner", "text"], ["source", "text"], ["item", "text"]], "example": "P15 · C-27 · 14:00 UTC", "summary": "One commitment, even after a reschedule. Match the first relevant outbound update through promise_id.", "rule": "Never substitute the revised deadline or treat an internal note as a message."},
+    {"id": "promise_revision", "x": 966, "y": 245, "fields": [["revision_id", "key"], ["promise_id", "key"], ["revised_utc", "UTC"], ["new_due_utc", "UTC"], ["reason", "text"]], "example": "R1 · P15 · escalation path only", "summary": "One revision to a deadline. Each change adds a record.", "rule": "An internal extension does not overwrite what the operator was told."},
+    {"id": "permission", "x": 30, "y": 470, "fields": [["permission_id", "key"], ["contact_id", "key"], ["purpose", "text"], ["valid_from", "UTC"], ["valid_to", "UTC"], ["decision", "text"]], "example": "G1 · D1 · support only", "summary": "One recorded decision for a contact and purpose over a defined period.", "rule": "Verify active relationship and scope separately. A service update grants no marketing authority."},
+    {"id": "interaction", "x": 342, "y": 470, "fields": [["interaction_id", "key"], ["case_id", "key"], ["promise_id", "key"], ["at_utc", "UTC"], ["kind", "text"], ["channel", "text"]], "example": "I1 · C-27 · initial request", "summary": "One incoming, outgoing or internal event. Count only inbound status requests as chases.", "rule": "Count distinct case IDs for affected cases. Count individual chase rows for workload."},
+    {"id": "portal_event", "x": 654, "y": 470, "fields": [["event_id", "key"], ["case_id", "key"], ["task", "text"], ["event_type", "text"], ["at_utc", "UTC"]], "example": "E1 · C-27 · example only", "summary": "One observed step in a digital task. This view covers case-linked events only.", "rule": "A login is not completion. Define one success event and deduplicate retries."},
+    {"id": "feedback", "x": 966, "y": 470, "fields": [["feedback_id", "key"], ["case_id", "key"], ["theme", "text"], ["verbatim", "text"], ["recorded_utc", "UTC"]], "example": "F1 · C-27 · example only", "summary": "One feedback observation linked to the case. Survey non-response remains unknown.", "rule": "Limit free-text access and retain the original wording separately from inferred themes."}
   ],
-
   relations: [
-    { from: "organisation", to: "operating_relationship", d: "M282 95 H352", label: "party", lx: 288, ly: 86 },
-    { from: "operating_relationship", to: "aircraft", d: "M652 95 H724", label: "aircraft", lx: 660, ly: 86 },
-    { from: "organisation", to: "contact", d: "M153 174 V214", label: "employs", lx: 161, ly: 198 },
-    { from: "contact", to: "case", d: "M282 285 H352", label: "raises", lx: 293, ly: 276 },
-    { from: "aircraft", to: "case", d: "M800 174 C800 201 720 208 654 240", label: "serial", lx: 774, ly: 208 },
-    { from: "case", to: "promise", d: "M652 285 H724", label: "1 : n", lx: 674, ly: 276 },
-    { from: "case", to: "portal_task", d: "M502 364 V404", label: "task", lx: 510, ly: 388 },
-    { from: "case", to: "feedback", d: "M372 350 C310 378 250 390 200 404", label: "feedback", lx: 254, ly: 380 }
+    {"parent": "organisation", "child": "contact", "key": "org_id", "path": "M152 176V245", "optional": false},
+    {"parent": "organisation", "child": "operating_relationship", "key": "org_id", "path": "M274 100H342", "optional": false},
+    {"parent": "aircraft", "child": "operating_relationship", "key": "aircraft_serial", "path": "M654 100H586", "optional": false},
+    {"parent": "operating_relationship", "child": "case", "key": "relationship_id", "path": "M464 176V245", "optional": false},
+    {"parent": "contact", "child": "case", "key": "contact_id", "path": "M274 320H342", "optional": false},
+    {"parent": "case", "child": "promise", "key": "case_id", "path": "M586 320H654", "optional": false},
+    {"parent": "promise", "child": "promise_revision", "key": "promise_id", "path": "M898 320H966", "optional": false},
+    {"parent": "contact", "child": "permission", "key": "contact_id", "path": "M152 401V470", "optional": false},
+    {"parent": "case", "child": "interaction", "key": "case_id", "path": "M440 401V470", "optional": false},
+    {"parent": "promise", "child": "interaction", "key": "promise_id", "path": "M675 401V416H550V470", "optional": true},
+    {"parent": "case", "child": "portal_event", "key": "case_id", "path": "M586 367H622V409Q635 416 622 423V438H760V470", "optional": false},
+    {"parent": "case", "child": "feedback", "key": "case_id", "path": "M548 245V205H1240V543H1210", "optional": false}
   ],
 
   facts: [
-    { id: "f1", kind: "Public record", text: "Sales CHF 1,672m, EBIT CHF 170m — price and volume pressure is real." },
-    { id: "f2", kind: "Public record", text: "Air Alliance (120 people, flight school, AOC) is inside the brand since April 2026." },
+    { id: "f1", kind: "Public record", text: "Sales CHF 1,672m, EBIT CHF 170m — 2025 group figures." },
+    { id: "f2", kind: "Public record", text: "Air Alliance (120 people, flight school, AOC) now confirms it is part of Pilatus." },
     { id: "f3", kind: "Public record", text: "US business consolidated: about 400 people, harmonised systems, a US$50m delivery centre under way." },
-    { id: "f4", kind: "Public record", text: "Delivery delays and supply disruption in 2025 made status uncertainty acute." },
+    { id: "f4", kind: "Public record", text: "Pilatus reported supply disruptions and delivery delays in 2025." },
     { id: "f5", kind: "Public record", text: "MyPilatus 2.0 is described around the daily work of owners, pilots, mechanics and trainers." },
     { id: "f6", kind: "Inference", text: "Service interactions outnumber aircraft purchases — perhaps hundreds per operator between decisions." },
     { id: "f7", kind: "Proposal", text: "A second call is a visible, countable event: a case with a status chase." },
-    { id: "f8", kind: "Inference", text: "A promised update needs no new system: a case, a deadline and a timestamp." },
-    { id: "f9", kind: "Inference", text: "Demo follow-up quality is not publicly reported anywhere." },
-    { id: "f10", kind: "Inference", text: "Onboarding is where a new operator learns whom to call; a failed task is observable." },
+    { id: "f8", kind: "Inference", text: "A promised update may need no new system: a case, a deadline and a timestamp." },
+    { id: "f9", kind: "Inference", text: "The sources reviewed do not establish demo follow-up quality." },
+    { id: "f10", kind: "Inference", text: "Onboarding is where a new operator learns whom to call; a failed task may be observable." },
     { id: "f11", kind: "Inference", text: "Retention depends on account teams remembering commitments across a long cycle." },
     { id: "f12", kind: "Public record", text: "An aircraft changes operators while its serial number stays the same." }
   ],

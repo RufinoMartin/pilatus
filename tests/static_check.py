@@ -84,12 +84,12 @@ def main() -> int:
     ids = set(parser.ids)
     for need in ["top", "status", "strategy", "journey", "measure", "record", "value", "days", "limits", "sources",
                  "ex-scoreboard", "ex-mix", "ex-bridge", "ex-simpson", "ex-calc", "ex-break", "model-explorer",
-                 "ex-value", "ex-days", "ex-fork", "ex-ai", "ex-assume", "src-01", "src-14", "drawer", "toc"]:
+                 "ex-value", "ex-days", "ex-fork", "ex-ai", "ex-assume", "brief", "case", "trace", "roadmap", "governance", "predict", "src-01", "src-14", "src-15", "src-16", "drawer", "toc"]:
         if need not in ids:
             check(f"id #{need}", False)
     check("all required ids present", all(n in ids for n in ["top", "status", "strategy", "journey", "measure", "record", "value", "days", "limits", "sources", "ex-calc", "model-explorer", "ex-fork", "ex-ai", "src-14"]))
-    check("source items = 14", html.count('class="srcItem"') == 14, str(html.count('class="srcItem"')))
-    check("chapters = 9", len(re.findall(r'<section class="chapter"', html)) == 9, str(len(re.findall(r'<section class="chapter"', html))))
+    check("source items = 16", html.count('class="srcItem"') == 16, str(html.count('class="srcItem"')))
+    check("chapters = 11", len(re.findall(r'<section class="chapter"', html)) == 11, str(len(re.findall(r'<section class="chapter"', html))))
     check("no duplicate ids", len(parser.ids) == len(set(parser.ids)), str([i for i in set(parser.ids) if parser.ids.count(i) > 1][:5]))
 
     # every in-page citation resolves to a source anchor

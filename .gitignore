@@ -3,6 +3,9 @@
 /Case Study_*
 /.local/
 /.render-check/
+# Keep local image references out of the published source tree.
+/*.jpg
+/*.png
 /.env*
 *.pem
 *.key
