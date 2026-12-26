@@ -1,0 +1,240 @@
+<!-- ============================================================ 03 JOURNEY -->
+<section class="chapter" id="journey" aria-labelledby="journeyTitle">
+  <div class="wrap">
+    <header class="chapHead">
+      <p class="kicker"><b>03</b> / 09 · The customer journey</p>
+      <h2 id="journeyTitle">Five moments where an operator decides whether Pilatus is easy to deal with.</h2>
+      <p class="lede">A Pilatus can stay with an operator for years or decades. Between one purchase decision and the next there can be hundreds of service interactions. The journey below is the same for a private owner and an air force; what changes is who decides, what they need to know and what the relationship permits. <span class="tag inference">Inference</span></p>
+    </header>
+
+    <div class="prose">
+      <p>Most customer-journey maps are drawn around the seller’s departments. This one is drawn around the operator’s question at each moment. The question is what the customer is trying to get done; the data that matters is whatever shortens the distance to an answer. Each stage carries the same fields: what good looks like, how we would know, the data it leaves, and where a second call is born.</p>
+      <p>Select a moment. The panel on the right is a composite description, not an account of a real customer; the operator voice is illustrative and labelled. <a class="src" href="#src-01">01</a><a class="src" href="#src-08">08</a><a class="src" href="#src-09">09</a></p>
+    </div>
+
+    <div class="explorer" id="journey-explorer" aria-label="Journey moments explorer">
+      <div class="exList" id="stageList" role="group" aria-label="Choose a journey moment"></div>
+      <div class="exBody" id="stagePanel" aria-live="polite"></div>
+    </div>
+    <p class="exfoot">Stage descriptions combine the 2025 annual report, the PRODYNA customer-portal case study and the public role description. Measures and data fields are proposals, labelled as inference. <a class="src" href="#src-01">01</a><a class="src" href="#src-08">08</a><a class="src" href="#src-11">11</a></p>
+
+    <div id="customers" style="margin-top:clamp(28px,4vw,46px)">
+      <div class="routeHead">
+        <p class="kicker"><b>Three customers</b> · one journey</p>
+        <span class="tag inference">Inference</span>
+      </div>
+      <div class="tblwrap">
+        <table class="tbl cmpTable">
+          <thead>
+            <tr><th scope="col">The same five moments…</th><th scope="col">Private owner</th><th scope="col">Air ambulance fleet</th><th scope="col">Government programme</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Who decides and operates</td><td>An owner, often also the pilot. One aircraft.</td><td>A medical director, an operations desk, a fleet manager, finance. Several aircraft.</td><td>A procurement authority, instructors and a maintenance organisation. Contract-defined.</td></tr>
+            <tr><td>What they need to know</td><td>One contact throughout delivery; the current manual, reliably, offline.</td><td>Time-sensitive updates across several aircraft, received by the operations desk — not one owner’s inbox.</td><td>What the contract commits to, and who is authorised to say it.</td></tr>
+            <tr><td>A second call sounds like</td><td>“Where is my aircraft — and who do I speak to?”</td><td>“Which aircraft is affected, and what do we fly tomorrow?”</td><td>“Was this in the contract — and who signs the change?”</td></tr>
+            <tr><td>Data rule to respect</td><td>Personal contact details; marketing consent kept separate from service contact.</td><td>Role-based subscriptions by aircraft; no marketing mixed into operational updates.</td><td>Programme data kept separate from civil marketing activity; feedback channels as permitted by the contract.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="exfoot">Generic composites drawn from public material — not accounts of real customers. The distinctions follow the public role description and the annual report’s description of business and government aviation. <a class="src" href="#src-01">01</a><a class="src" href="#src-11">11</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 04 MEASURE -->
+<section class="chapter" id="measure" aria-labelledby="measureTitle">
+  <div class="wrap">
+    <header class="chapHead">
+      <p class="kicker"><b>04</b> / 09 · Measurement, and its limits</p>
+      <h2 id="measureTitle">Count the promise. Then count the chase.</h2>
+      <p class="lede">The two measures below use data a service centre already has: a case, a promised update and a timestamp. They can be explained to an adviser in one sentence — and they can mislead in instructive ways. <span class="tag inference">Inference</span></p>
+    </header>
+
+    <div class="cols2" style="margin-top:22px">
+      <div class="sideNote">
+        <p class="kicker"><b>Measure 1</b></p>
+        <h3>Promise rate</h3>
+        <p>Updates sent by their promised time ÷ updates promised.</p>
+        <p class="formula" style="margin-top:6px">48 on time ÷ 60 promised = <b>80%</b></p>
+        <p style="margin-top:6px">One row per promised update. The original deadline is kept; a postponement adds a version, never edits the first.</p>
+      </div>
+      <div class="sideNote">
+        <p class="kicker"><b>Measure 2</b></p>
+        <h3>Case chase rate</h3>
+        <p>Eligible cases with at least one inbound status chase ÷ eligible cases.</p>
+        <p class="formula" style="margin-top:6px">10 of 40 eligible cases = <b>25%</b></p>
+        <p style="margin-top:6px">Several calls about one case count once here. Count contacts separately before estimating staff time.</p>
+      </div>
+    </div>
+
+    <figure class="exhibit" id="ex-calc" aria-labelledby="calcTitle">
+      <div class="exhead">
+        <p class="kicker"><b>Exhibit 5</b> · The second-call calculator</p>
+        <span class="exTitle" id="calcTitle">A worked example you can pull apart</span>
+        <span class="tag illustrative">Illustrative</span>
+      </div>
+      <p class="mut" style="font-size:13.5px;max-width:80ch">Starting numbers are the worked example: 40 eligible cases, 60 promised updates, 48 sent on time, 10 cases chased before and 6 after. Change anything. The sentence under the results rewrites itself.</p>
+      <div class="sliders">
+        <div class="slider"><label for="cCases">Eligible cases <output id="cCasesOut">40</output></label><input id="cCases" type="range" min="10" max="120" step="1" value="40"></div>
+        <div class="slider"><label for="cPromises">Updates promised <output id="cPromisesOut">60</output></label><input id="cPromises" type="range" min="10" max="120" step="1" value="60"></div>
+        <div class="slider"><label for="cOnTime">Updates sent on time <output id="cOnTimeOut">48</output></label><input id="cOnTime" type="range" min="0" max="120" step="1" value="48"></div>
+        <div class="slider"><label for="cChaseBefore">Cases with a chase · before <output id="cChaseBeforeOut">10</output></label><input id="cChaseBefore" type="range" min="0" max="120" step="1" value="10"></div>
+        <div class="slider"><label for="cChaseAfter">Cases with a chase · after <output id="cChaseAfterOut">6</output></label><input id="cChaseAfter" type="range" min="0" max="120" step="1" value="6"></div>
+        <div class="slider"><label for="cCallsAvoided">Status calls avoided <output id="cCallsAvoidedOut">12</output></label><input id="cCallsAvoided" type="range" min="0" max="100" step="1" value="12"></div>
+        <div class="slider"><label for="cMinutes">Minutes per call <output id="cMinutesOut">8</output></label><input id="cMinutes" type="range" min="1" max="40" step="1" value="8"></div>
+        <div class="slider"><label for="cExtra">Extra adviser minutes (all cases) <output id="cExtraOut">60</output></label><input id="cExtra" type="range" min="0" max="400" step="5" value="60"></div>
+      </div>
+      <div class="readout" aria-live="polite">
+        <div class="ro"><span class="rl">Promise rate</span><span class="rv" id="outPromise">80%</span><span class="rs" id="outPromiseSub">48 of 60 updates on time</span></div>
+        <div class="ro"><span class="rl">Case chase rate · before</span><span class="rv" id="outChaseBefore">25%</span><span class="rs" id="outChaseBeforeSub">10 of 40 cases</span></div>
+        <div class="ro"><span class="rl">Case chase rate · after</span><span class="rv" id="outChaseAfter">15%</span><span class="rs" id="outChaseAfterSub">6 of 40 cases</span></div>
+        <div class="ro" id="roDelta"><span class="rl">Change in chase rate</span><span class="rv" id="outDelta">−10 pp</span><span class="rs">comparable group, same window</span></div>
+        <div class="ro" id="roNet"><span class="rl">Net capacity</span><span class="rv" id="outNet">+36 min</span><span class="rs" id="outNetSub">12 calls × 8 min − 60 min extra</span></div>
+      </div>
+      <p class="sentence" id="calcSentence" aria-live="polite"></p>
+      <div class="ctrls"><button class="reset" type="button" id="calcReset">Reset the example</button></div>
+      <details class="explain"><summary>How the numbers are built — trace the result to its rows</summary><div class="inner">
+        <p><b>Promise rate.</b> 60 is the count of promise rows due in the window. 48 is the count of those rows whose actual send time is at or before the promised time. 48 ÷ 60 = 80%. One row is one promised update, not one customer.</p>
+        <p><b>Chase rate.</b> 40 is the count of cases opened in the window that meet an agreed eligibility rule (for example, a civil service case with at least one promised update). 10 is the count of those cases that received at least one inbound contact asking for status. 10 ÷ 40 = 25%. Multiple calls on one case still count as one case here.</p>
+        <p><b>Net capacity.</b> Only if contacts are counted separately: 12 fewer calls × 8 minutes = 96 minutes released; subtract 60 minutes of extra adviser work = 36 minutes of net capacity. Confirm handling time. Do not call this a cash saving unless spend changes.</p>
+        <p>The arithmetic is real; the figures are fictional. Do not quote them as Pilatus data.</p>
+      </div></details>
+    </figure>
+
+    <figure class="exhibit" id="ex-break" aria-labelledby="breakTitle">
+      <div class="exhead">
+        <p class="kicker"><b>Exhibit 6</b> · Break it</p>
+        <span class="exTitle" id="breakTitle">Three ways the same evidence can mislead</span>
+        <span class="tag illustrative">Illustrative</span>
+      </div>
+      <div class="seg" role="tablist" aria-label="Ways the evidence can mislead" id="breakTabs" style="background:transparent;padding:0;border:0;gap:6px;flex-wrap:wrap">
+        <button type="button" role="tab" id="brkTab1" aria-selected="true" aria-controls="brk1" data-brk="1" style="border:1px solid var(--line2);border-radius:9px;min-height:44px">1 · Count contacts</button>
+        <button type="button" role="tab" id="brkTab2" aria-selected="false" aria-controls="brk2" data-brk="2" style="border:1px solid var(--line2);border-radius:9px;min-height:44px">2 · The mix did it</button>
+        <button type="button" role="tab" id="brkTab3" aria-selected="false" aria-controls="brk3" data-brk="3" style="border:1px solid var(--line2);border-radius:9px;min-height:44px">3 · Could this be luck?</button>
+      </div>
+
+      <div id="brk1" role="tabpanel" aria-labelledby="brkTab1" style="margin-top:14px">
+        <p class="mut" style="font-size:13.5px;max-width:82ch">The case chase rate fell from 25% to 15% — four fewer affected cases in 40. Did the calls disappear? It depends how many contacts each chased case generated. Same case rates as the worked example; change the contacts per affected case.</p>
+        <div class="sliders">
+          <div class="slider"><label for="b1BeforeCalls">Contacts per chased case · before <output id="b1BeforeCallsOut">1.2</output></label><input id="b1BeforeCalls" type="range" min="0.4" max="4" step="0.1" value="1.2"></div>
+          <div class="slider"><label for="b1AfterCalls">Contacts per chased case · after <output id="b1AfterCallsOut">2.4</output></label><input id="b1AfterCalls" type="range" min="0.4" max="4" step="0.1" value="2.4"></div>
+        </div>
+        <div class="readout">
+          <div class="ro"><span class="rl">Status contacts per 100 cases · before</span><span class="rv" id="b1Before">30</span><span class="rs">25 chased cases × 1.2</span></div>
+          <div class="ro"><span class="rl">Status contacts per 100 cases · after</span><span class="rv" id="b1After">36</span><span class="rs">15 chased cases × 2.4</span></div>
+        </div>
+        <p class="sentence" id="b1Verdict" aria-live="polite"></p>
+      </div>
+
+      <div id="brk2" role="tabpanel" aria-labelledby="brkTab2" hidden style="margin-top:14px">
+        <p class="mut" style="font-size:13.5px;max-width:82ch">A centre handles two kinds of case: simple and complex. Complex cases are chased more often. If the share of complex cases falls, the overall chase rate falls — with neither kind improving. Set the mix and the two rates; the overall rate is calculated.</p>
+        <div class="sliders">
+          <div class="slider"><label for="b2BeforeMix">Complex share · before <output id="b2BeforeMixOut">50%</output></label><input id="b2BeforeMix" type="range" min="0" max="100" step="1" value="50"></div>
+          <div class="slider"><label for="b2AfterMix">Complex share · after <output id="b2AfterMixOut">20%</output></label><input id="b2AfterMix" type="range" min="0" max="100" step="1" value="20"></div>
+          <div class="slider"><label for="b2Simple">Chase rate · simple cases <output id="b2SimpleOut">15%</output></label><input id="b2Simple" type="range" min="0" max="80" step="1" value="15"></div>
+          <div class="slider"><label for="b2Complex">Chase rate · complex cases <output id="b2ComplexOut">35%</output></label><input id="b2Complex" type="range" min="0" max="100" step="1" value="35"></div>
+        </div>
+        <div class="readout">
+          <div class="ro"><span class="rl">Overall chase rate · before</span><span class="rv" id="b2Before">25%</span><span class="rs">weighted by case mix</span></div>
+          <div class="ro"><span class="rl">Overall chase rate · after</span><span class="rv" id="b2After">19%</span><span class="rs">weighted by case mix</span></div>
+          <div class="ro"><span class="rl">Within-type change</span><span class="rv" id="b2Delta">0 pp</span><span class="rs">both types unchanged</span></div>
+        </div>
+        <p class="sentence" id="b2Verdict" aria-live="polite"></p>
+      </div>
+
+      <div id="brk3" role="tabpanel" aria-labelledby="brkTab3" hidden style="margin-top:14px">
+        <p class="mut" style="font-size:13.5px;max-width:82ch">Before calling a 10-point fall a result, ask how often a fall that size appears when nothing has changed. This is the exact one-sided probability of seeing the observed count or fewer, if the true chase rate were still the baseline rate.</p>
+        <div class="sliders">
+          <div class="slider"><label for="b3N">Eligible cases in the group <output id="b3NOut">40</output></label><input id="b3N" type="range" min="10" max="160" step="1" value="40"></div>
+          <div class="slider"><label for="b3Obs">Chased cases observed <output id="b3ObsOut">6</output></label><input id="b3Obs" type="range" min="0" max="60" step="1" value="6"></div>
+          <div class="slider"><label for="b3Base">Baseline chase rate <output id="b3BaseOut">25%</output></label><input id="b3Base" type="range" min="2" max="80" step="1" value="25"></div>
+        </div>
+        <div class="readout">
+          <div class="ro"><span class="rl">Chance of ≤ this many chases if nothing changed</span><span class="rv" id="b3Tail">9.6%</span><span class="rs" id="b3TailSub">about 1 in 10</span></div>
+          <div class="ro"><span class="rl">Observed chase rate</span><span class="rv" id="b3ObsRate">15%</span><span class="rs">6 of 40 cases</span></div>
+        </div>
+        <p class="sentence" id="b3Verdict" aria-live="polite"></p>
+      </div>
+      <p class="exfoot">All three examples are illustrative. The probability in tab 3 is an exact binomial tail (a teaching calculation, not a significance test to be reported as proof). It ignores case mix, repeated cases and the design of the comparison — which is why the next sentence matters: extend the trial before drawing conclusions.</p>
+    </figure>
+
+    <div class="cols2">
+      <div class="sideNote">
+        <p class="kicker"><b>Guardrail</b></p>
+        <h3>What I would not claim</h3>
+        <ul>
+          <li>That a fall in the case rate means fewer calls, until contacts are counted separately.</li>
+          <li>That time released is a cash saving, unless spend actually changes.</li>
+          <li>That a communication change moved group EBIT, or any group-level financial measure.</li>
+          <li>That a satisfied customer is a loyal one. Promise kept is not love.</li>
+        </ul>
+      </div>
+      <div class="sideNote">
+        <p class="kicker"><b>Inference</b></p>
+        <h3>What would count as a result</h3>
+        <ul>
+          <li>Promise rate up, and chase rate down at least 10 points against a comparable group over the same window.</li>
+          <li>Contacts per case counted, complaints and wrong recipients not up, extra adviser minutes netted off.</li>
+          <li>The advisers agree the definition describes their work — and can walk through a case the measure calls late.</li>
+          <li>If the numbers flatter us while the advisers disagree, fix the evidence before judging performance.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 05 RECORD -->
+<section class="chapter" id="record" aria-labelledby="recordTitle">
+  <div class="wrap">
+    <header class="chapHead">
+      <p class="kicker"><b>05</b> / 09 · The customer record</p>
+      <h2 id="recordTitle">The serial number stays. The operator changes.</h2>
+      <p class="lede">An aircraft can change operators while its serial number stays the same. A customer record has to hold both facts at once: the aircraft’s history and the operator’s right to see it. Many customer-360 programmes fail here, because the model was built around a company name. <span class="tag inference">Inference</span></p>
+    </header>
+
+    <div class="prose">
+      <p>The model below is a proposal, not a description of Pilatus’s systems. It uses eight tables that a CRM, a case system and a portal could each contribute to. Click a table to inspect its fields and rules; the two that carry the most risk are <b>operating relationship</b> and <b>promise</b>. <a class="src" href="#src-08">08</a><a class="src" href="#src-11">11</a></p>
+    </div>
+
+    <div class="exhibit" id="model-explorer" aria-labelledby="modelTitle">
+      <div class="exhead">
+        <p class="kicker"><b>Exhibit 7</b> · The customer record</p>
+        <span class="exTitle" id="modelTitle">One aircraft through time — eight tables, two rules that carry the risk</span>
+        <span class="tag inference">Proposal</span>
+      </div>
+      <div class="modelTools">
+        <span class="hint">Drag to pan · zoom · click a table</span><output id="modelZoomLabel" class="mut mono" style="font-size:11.5px;margin-left:4px">100%</output>
+        <button type="button" id="modelZoomOut" aria-label="Zoom out">−</button>
+        <button type="button" id="modelZoomIn" aria-label="Zoom in">+</button>
+        <button type="button" id="modelFit">Fit</button>
+      </div>
+      <div class="modelScroll" id="modelScroll" tabindex="0" aria-label="Entity relationship diagram, scrollable">
+        <div class="modelStage" id="modelStage">
+          <svg id="modelSvg" viewBox="0 0 1060 600" role="img" aria-labelledby="modelSvgTitle modelSvgDesc"></svg>
+        </div>
+      </div>
+      <div class="modelGrid">
+        <div class="inspector" id="modelInspector" aria-live="polite"></div>
+        <div class="handoverBox" id="handover">
+          <h4>The handover test <span class="tag illustrative">Illustrative</span></h4>
+          <p class="hostate" id="handoverState">Operator A owns and operates serial 3107. Operator B has just signed for it.</p>
+          <div class="ctrls" style="margin-top:8px">
+            <button class="btn small" type="button" id="handoverBtn" aria-pressed="false">Hand the aircraft to Operator B</button>
+          </div>
+          <div class="handgrid" id="handGrid"></div>
+          <p class="exfoot" style="margin-top:8px">The same serial number, the same case history, two different rights to see it. A former operator must never receive the new operator’s case details.</p>
+        </div>
+      </div>
+      <details class="explain"><summary>What the public record does not say about the record</summary><div class="inner">
+        <p>Which CRM, case management and analytics platform Pilatus uses today is not public. The annual report names SAP S/4HANA (stabilisation after go-live), a Unified Information Security Management System meeting EU Part-IS, and data-quality measures; PRODYNA describes MyPilatus 2.0, a PC-24 operational-documents app and an internal chatbot prototype. Whether aircraft data reaches CRM — and which aircraft transmit, how often, and for which permitted uses — is not established by the public record. <a class="src" href="#src-01">01</a><a class="src" href="#src-08">08</a></p>
+      </div></details>
+    </div>
+
+    <div class="rules4" aria-label="Rules that make the record safe">
+      <div class="r"><span class="rn">RULE 01</span><h3>Keep the original deadline</h3><p>One row per promised update. A postponement is a new version; the first promise stays visible. Send time is stored in UTC and shown in the customer’s local time.</p></div>
+      <div class="r"><span class="rn">RULE 02</span><h3>Effective dates, not overwrites</h3><p>An aircraft can change operators while its serial number stays. Record organisation, role and the effective dates of the relationship; never overwrite the past.</p></div>
+      <div class="r"><span class="rn">RULE 03</span><h3>Verify access per purpose</h3><p>A former operator must never receive the new operator’s case details. Role, not name, decides what a contact can see; consent is checked separately for each purpose.</p></div>
+      <div class="r"><span class="rn">RULE 04</span><h3>One definition, published</h3><p>Publish shared metric definitions in the reporting layer. Use approved interfaces, test missing and duplicate records, and put the next action in the adviser’s normal queue.</p></div>
+    </div>
+  </div>
+</section>
