@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#002446">
 <meta name="author" content="Rufino Martin">
 <title>Who competes with Pilatus? · FY2025</title>
-<meta name="description" content="A one-page comparison of Pilatus aircraft, services and rivals in the Americas and Europe, with 2025 sales and worldwide deliveries.">
+<meta name="description" content="A one-page comparison of Pilatus aircraft, services and rivals in the Americas and Europe, with prices, production sites and 2021–2025 shipment and order trends.">
 <style>/*@@TYPE@@*/</style>
 <style>*{box-sizing:border-box}
 :root{--ink:#002446;--mut:#42586c;--ice:#a9deff;--well:#fff;--coral:#ef5a47;--rule:#c8d5dd;--mono:'JetBrains Mono',monospace}
@@ -25,6 +25,73 @@ article+article{border-top:1px solid var(--rule)}.model{justify-content:flex-sta
 @media screen and (max-width:1100px){body{font-size:14px}.wrap{width:95%}.model{gap:8px}.model svg{width:36%}.service svg{width:32px}h3{font-size:18px}.total{min-width:244px;padding-left:21px}.total strong{font-size:32px}.markets{font-size:12px}article,.labels{padding-inline:7px;column-gap:10px}.heading{gap:20px}.key{font-size:13px}.labels{letter-spacing:0}}
 @media screen and (max-width:900px){.wrap{width:92%}.markets{flex-wrap:wrap;justify-content:flex-start;gap:6px 18px}.heading{flex-wrap:wrap;gap:12px}.total{padding:0;border:0;display:flex;align-items:baseline;gap:5px 12px;flex-wrap:wrap}.total strong{font-size:23px}.labels{display:none}.key{display:block}.key strong{display:block;margin-bottom:4px}article{grid-template-columns:1fr 1.3fr;gap:6px 14px;padding:13px 0}.model{grid-column:1;grid-row:1;gap:12px}.units{grid-column:1;grid-row:2;text-align:left}.units small{display:inline;margin-left:6px;font-size:11px}.qty{font-size:17px}.peers{grid-column:2;grid-row:1}.peers:before{content:'Rivals · worldwide shipments in 2025';display:block;font:500 11px var(--mono);color:var(--mut)}article p{grid-column:2;grid-row:2}.service .model{grid-column:1;grid-row:1/3}.service .peers:before{display:none}.top{font-size:10px}h2{font-size:16px}.model span{font-size:13px}.heading p{font-size:15px}}
 @media screen and (max-width:650px){.top{display:block}.top span+span{display:block;margin-top:4px}header{padding:15px 0}.heading{padding:14px 0}h1{font-size:clamp(28px,7.9vw,39px)}.total small{flex-basis:100%;font-size:10px}.total strong{font-size:20px}.total span{font-size:12px}.markets{gap:4px 12px}.markets span{font-size:11.5px}.markets span:before{width:7px;height:7px;margin-right:4px}.markets b{padding:0}.key{padding:12px 0}h2{padding:9px 7px;gap:5px;font-size:14px;flex-wrap:wrap}h2 span{gap:5px}h2 small,#services span+span{font-size:11px;padding-left:5px}h2 em{display:none}article{grid-template-columns:1fr auto;gap:6px 9px;padding:14px 0}.model svg{width:76px}.model{gap:8px}.model span{font-size:12px}.units{grid-row:1;grid-column:2;text-align:right}.units small{display:block;font-size:9px;margin:0}.qty{font-size:19px}.peers,article p,.service .model{grid-column:1/-1;grid-row:auto}.peers:before{margin-bottom:2px}.peers{font-size:14px;line-height:1.4}.service svg{width:32px}.service .model{gap:12px}.more,ol{grid-template-columns:1fr;gap:10px}ol{gap:0}.source{display:flex;align-items:center;min-height:44px}footer,.note{font-size:12px}.ref{padding:3px 1px}}
+
+/* Detailed reading view. Keep the original one-page print brief by default. */
+#compare{margin:12px 0 0;scroll-margin-top:8px}
+#compare h2{background:var(--ink);color:#fff;padding:10px 16px;line-height:1.3;font-size:22px}
+#compare .intro{margin:9px 0 10px;color:var(--mut);font-size:14px}
+#compare fieldset{min-inline-size:0;margin:0;padding:0;border:none;position:relative}
+#compare legend,#compare input[type=radio]{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#compare fieldset>label{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 24px;cursor:pointer;font-weight:800;background:#e5f1f8;border-right:2px solid white}
+#compare fieldset>label:hover{background:#c6e6f6}
+#compare input:checked+label{background:var(--ink);color:white;box-shadow:inset 0 -4px var(--coral)}
+#compare input:focus-visible+label{outline:3px solid #d67600;outline-offset:1px}
+#compare .marketView{display:none}
+#props:checked~#view-props,#jets:checked~#view-jets,#trainers:checked~#view-trainers{display:block}
+#compare .basis{padding:9px 0;color:#324e65;font-size:14px}
+#compare table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}
+#compare th,#compare td{padding:6px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+#compare thead th{background:#edf4f8;font:600 12px/1.4 var(--mono);color:#39556b}
+#compare small{display:block;font-size:13px;line-height:1.35;font-weight:500;color:var(--mut);margin-top:2px}
+.airframes{table-layout:fixed}.airframes tbody th{color:var(--series)}
+.airframes thead th:first-child{width:25%}.airframes thead th:nth-child(2){width:22%}.airframes thead th:nth-child(3){width:24%}
+.airframes td b{font:700 15px var(--mono)}
+.s0{--series:#004f89}.s1{--series:#b44027}.s2{--series:#007566}.s3{--series:#77419e}.s4{--series:#835207}
+.footline,.printOpt{font-size:13px;color:var(--mut);margin:8px 0 9px;line-height:1.55}
+.bench{margin:10px 0 0;padding:12px 18px;background:#f1f6fa;border-block:1px solid var(--rule)}
+.bench strong{display:block;font-size:clamp(19px,2vw,25px);line-height:1.25;letter-spacing:-.035em}
+.bench figcaption span{display:block;font-size:14px;margin:4px 0 9px;color:var(--mut)}
+.plot{display:grid;grid-template-columns:40% minmax(0,1fr);align-items:center;column-gap:3%}
+.trend{width:100%;display:block;overflow:visible;font:500 13px var(--mono);fill:var(--mut)}
+.trend path{stroke:#b6cad8}.trend polyline,.unitGrid path{fill:none;stroke:var(--series);stroke-width:3;stroke-linejoin:round}
+.trend circle{fill:white;stroke:var(--series);stroke-width:2.7}.trend .s0 circle{fill:var(--series)}
+#compare .unitGrid{font:500 13px var(--mono);text-align:right;table-layout:fixed}
+#compare .unitGrid th:first-child{width:27%;text-align:left}
+#compare .unitGrid th,#compare .unitGrid td{padding:5px 3px;vertical-align:middle}
+#compare .unitGrid tbody th{color:var(--series);font:800 13px/1.3 Manrope,sans-serif}
+.unitGrid svg{max-width:24px;vertical-align:middle;margin-right:6px}
+.unitGrid td span{display:block;color:var(--mut);font-size:12px}
+.unitGrid tbody td:last-child{background:#e1edf5}.unitGrid tfoot{font-size:12px}
+#compare tbody tr:hover{background:#dfedf4}
+.readout{margin-top:12px;font-size:14px;color:#2a445a}
+.printOpt{display:flex;gap:8px;cursor:pointer;align-items:center;min-height:44px;margin:0}
+.printOpt input{accent-color:var(--ink);width:17px;height:17px;flex:none}
+#servicesDetail{border-bottom:none}
+.key a.jump{font-weight:800;white-space:nowrap}
+@media screen and (max-width:1050px){.plot{grid-template-columns:39% 59%;gap:2%}.bench{padding:15px 12px}.unitGrid svg{display:block}.trend{font-size:15px}}
+@media screen and (max-width:860px){.plot{display:block}.trend{max-width:510px;margin:0 auto 12px}.unitGrid svg{display:inline-block}#compare .airframes th,#compare .airframes td{padding:7px 5px}}
+@media screen and (max-width:680px){
+ #compare h2{font-size:19px;padding:12px}#compare fieldset>label{width:33.333%;padding:6px 0;font-size:clamp(12px,3.4vw,14px)}
+ #compare .airframes,#compare .airframes tbody,#compare .airframes tr{display:block}#compare .airframes thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+ #compare .airframes tbody tr{border-top:1px solid var(--rule);padding:9px 0}
+ #compare .airframes tbody th{display:block;font-size:16px}#compare .airframes th,#compare .airframes td{border:none;padding:3px 0}
+ #compare .airframes td{display:grid;grid-template-columns:31% 1fr;column-gap:3px;align-items:baseline}
+ #compare .airframes td:before{content:attr(data-label);font-size:12px;color:var(--mut)}
+ #compare .airframes td small{grid-column:2}#compare .airframes .ref{display:inline}
+ .bench{padding:13px 4px;margin-inline:0}.unitGrid svg{display:block;width:19px;margin:0 0 3px}
+ #compare .unitGrid,#compare .unitGrid thead th,.unitGrid td span,.unitGrid tfoot{font-size:clamp(10px,2.82vw,13px);letter-spacing:-.025em}
+ #compare .unitGrid tbody th{font-size:clamp(11px,3vw,13px)}#compare .unitGrid th:first-child{width:25%}
+ #compare .unitGrid th,#compare .unitGrid td{padding:6px 0}.trend{font-size:16px}.readout{font-size:13px}
+}
+@media print{
+  #compare,.jump,.printOpt,#compare fieldset>label{display:none}
+  #compare:has(#printGroup:checked){display:block;break-before:page;margin:0}
+  #compare .plot{display:grid;grid-template-columns:36% 62%;gap:2%}.trend{width:100%;font-size:17px}.bench{padding:10px}
+  #compare .unitGrid th,#compare .unitGrid td{padding:4px 1px}.unitGrid svg{display:block}.trend polyline{stroke-width:4}
+  #compare .intro{display:none}
+  #compare .airframes td,#compare .airframes th{padding:5px}#compare .airframes{font-size:13px}
+  #compare .intro,.footline{font-size:12px;margin:6px 0}.readout{margin-top:6px}
+}
 @page{size:A4 portrait;margin:10mm}
 @media print{*{print-color-adjust:exact}body{zoom:.88}.wrap{width:100%;max-width:none}details{display:none}.ref{display:none}article{break-inside:avoid}header{padding:14px 13px}h3{font-size:17px}.model svg{width:34%}.service svg{width:32px}.model{gap:8px}.total{min-width:223px;padding-left:17px}.total strong{font-size:30px}.heading{gap:20px}.heading p{font-size:15px}.top{font-size:11px}.markets span{white-space:normal}.heading{padding:12px 0}.markets{gap:4px}.markets span{font-size:11px}.key{padding:10px 0}footer{padding:8px 0}article{padding-block:8px}.note{padding:6px 0}}
 </style>
@@ -40,7 +107,7 @@ article+article{border-top:1px solid var(--rule)}.model{justify-content:flex-sta
 </div>
 </header>
 <main class="wrap">
-<div class="key"><strong>147 aircraft delivered</strong> <span>Divisions ranked by sales, aircraft by deliveries. Pilatus does not break out sales by model or service in its 2025 report. Rival figures are global shipments, not market shares.&nbsp;<a class="ref" title="Pilatus · Annual Report 2025, pp. 2–8, 12–13, 22–23" href="https://www.pilatus-aircraft.com/assets/files/PDF/GB-2025/Pilatus-Annual-Report-2025.pdf" rel="noopener noreferrer" target="_blank">[1]</a></span></div>
+<div class="key"><strong>147 aircraft delivered</strong> <span>Divisions ranked by sales, aircraft by deliveries. Pilatus does not break out sales by model or service in its 2025 report. Rival figures are global shipments, not market shares.&nbsp;<a class="ref" title="Pilatus · Annual Report 2025, pp. 2–8, 12–13, 22–23" href="https://www.pilatus-aircraft.com/assets/files/PDF/GB-2025/Pilatus-Annual-Report-2025.pdf" rel="noopener noreferrer" target="_blank">[1]</a> <a class="jump" href="#compare">Prices &amp; trends ↓</a></span></div>
 <section aria-labelledby="business">
 <h2 id="business" data-sales="1181"><span><em>01</em>Business Aviation</span><span>CHF 1,181m <small>70.6%</small></span></h2>
 <div class="labels"><span>Pilatus aircraft</span><span>Delivered</span><span>Rivals · 2025 worldwide shipments&nbsp;<a class="ref" title="GAMA · 2025 shipments, pp. 3–5, 7" href="https://gama.aero/wp-content/uploads/2025ShipmentReport_02_26.pdf" rel="noopener noreferrer" target="_blank">[2]</a></span><span>What matters to the buyer</span></div>
@@ -48,7 +115,7 @@ article+article{border-top:1px solid var(--rule)}.model{justify-content:flex-sta
 <div class="model"><svg viewBox="0 0 128 44" aria-hidden="true"><path d="M8 27 12 23 32 21Q39 14 47 14L97 16 105 3H116L111 23 85 30 46 34 27 32 13 31Z"/><path d="M94 5H122L118 8H94ZM50 30 85 40 77 42 38 32Z"/>
 <path class="glass" d="M35 21 42 16H48V21ZM50 16H55V21H50Z"/><path class="propeller" d="M12 10V43"/><path class="lineart" d="M57 20H80"/><path class="stripe" d="M17 28 79 26 111 18 88 28 38 30Z"/></svg><div><h3>PC-12</h3><span>Single turboprop</span></div></div>
 <div class="units"><b class="qty">82</b><small>delivered</small></div>
-<div class="peers"><b>Beechcraft King Air 360/ER</b> · 23&nbsp;<a class="ref" title="AvBuyer · PC-12 NGX vs King Air 360" href="https://www.avbuyer.com/articles/turboprop-comparisons/beechcraft-king-air-360-vs-pilatus-pc-12-ngx-113940" rel="noopener noreferrer" target="_blank">[3]</a><br><b>Daher TBM 960</b> · 51&nbsp;<a class="ref" title="The Jet Finder · PC-12 vs TBM 960" href="https://thejetfinder.com/journal/pc-12-vs-tbm-960.html" rel="noopener noreferrer" target="_blank">[25]</a></div>
+<div class="peers"><b>Beechcraft King Air 360/ER</b> · 23&nbsp;<a class="ref" title="AvBuyer · PC-12 NGX vs King Air 360" href="https://www.avbuyer.com/articles/turboprop-comparisons/beechcraft-king-air-360-vs-pilatus-pc-12-ngx-113940" rel="noopener noreferrer" target="_blank">[3]</a><br><b>Daher TBM 960</b> · 51&nbsp;<a class="ref" title="BCA · Q1 2026 equipped prices, pp. 5, 7, 9" href="https://aviationweek.com/system/files/datasheets/BCA_PPH_CHARTS_2026.pdf" rel="noopener noreferrer" target="_blank">[25]</a></div>
 <p>King Air has two engines. The TBM is faster than the PC-12. Of 51 TBMs, 12 went to Europe and over 75% to the Americas.&nbsp;<a class="ref" title="Daher · 2025 TBM deliveries by region" href="https://daher.com/en/dahers-tbm-and-kodiak-aircraft-continued-their-market-expansion-with-deliveries-in-2025" rel="noopener noreferrer" target="_blank">[4]</a></p>
 </article>
 <article data-delivered="50">
@@ -96,6 +163,7 @@ article+article{border-top:1px solid var(--rule)}.model{justify-content:flex-sta
 </article>
 </section>
 <p class="note"><b>Read the totals carefully.</b> Government customers also buy PC-12s and PC-24s. US subsidiary Skytech’s <b>CHF 119m</b> includes aircraft sales and service, not service alone. Don’t add Skytech to the group total.&nbsp;<a class="ref" title="Pilatus · Annual Report 2025, pp. 2–8, 12–13, 22–23" href="https://www.pilatus-aircraft.com/assets/files/PDF/GB-2025/Pilatus-Annual-Report-2025.pdf" rel="noopener noreferrer" target="_blank">[1]</a>&nbsp;<a class="ref" title="Pilatus · Skytech sales and service, 2025" href="https://www.pilatus-aircraft.com/en/news/skytech-joins-pilatus" rel="noopener noreferrer" target="_blank">[20]</a></p>
+<!--@@COMPARE@@-->
 <details id="sources"><summary>Sources, scope &amp; smaller activities</summary>
 <div class="more"><p><strong>Reading the figures.</strong> CHF millions. Geography and divisions are two views of the same sales. Rival counts are GAMA’s global 2025 shipments, not local market shares. The 360 figure includes the ER; the 300E figure excludes the original 300. The T-6 figure combines A, B and C, not the AT-6. No comparable GAMA count is shown for Grob or Leonardo.&nbsp;<a class="ref" title="Pilatus · Annual Report 2025, pp. 2–8, 12–13, 22–23" href="https://www.pilatus-aircraft.com/assets/files/PDF/GB-2025/Pilatus-Annual-Report-2025.pdf" rel="noopener noreferrer" target="_blank">[1]</a>&nbsp;<a class="ref" title="GAMA · 2025 shipments, pp. 3–5, 7" href="https://gama.aero/wp-content/uploads/2025ShipmentReport_02_26.pdf" rel="noopener noreferrer" target="_blank">[2]</a></p>
 <p><strong>How the rivals were chosen.</strong> Comparable missions or documented evaluations, not a ranking of bid wins. The PC-12 PRO can use short grass and gravel runways.&nbsp;<a class="ref" title="Pilatus · PC-12 PRO runway access" href="https://www.pilatus-aircraft.com/en/pc-12" rel="noopener noreferrer" target="_blank">[5]</a> North America held the largest share of each light jet fleet in AvBuyer’s 2026 comparison. Europe held 24% of PC-24s, 14% of Phenom 300Es and 10% of CJ4 Gen2s. These percentages describe each model’s own fleet.&nbsp;<a class="ref" title="AvBuyer · PC-24 vs Phenom vs Citation" href="https://www.avbuyer.com/articles/jet-comparisons/embraer-phenom-300e-vs-pilatus-pc-24-vs-cessna-citation-cj4-gen2-114362" rel="noopener noreferrer" target="_blank">[6]</a></p>
@@ -126,9 +194,10 @@ article+article{border-top:1px solid var(--rule)}.model{justify-content:flex-sta
 <li><a class="source" title="Grob · Simulation and training equipment" href="https://grob-aircraft.com/en/training-systems.html" rel="noopener noreferrer" target="_blank">[22] Grob · Simulation and training equipment</a></li>
 <li><a class="source" title="Textron · UK T-6C aircraft and support" href="https://media.txtav.com/194655-beechcraft-signs-t-6c-contract-for-the-uk-military-flying-training-system/" rel="noopener noreferrer" target="_blank">[23] Textron · UK T-6C aircraft and support</a></li>
 <li><a class="source" title="Textron · T-6C training system" href="https://defense.txtav.com/en/t-6c" rel="noopener noreferrer" target="_blank">[24] Textron · T-6C training system</a></li>
-<li><a class="source" title="The Jet Finder · PC-12 vs TBM 960" href="https://thejetfinder.com/journal/pc-12-vs-tbm-960.html" rel="noopener noreferrer" target="_blank">[25] The Jet Finder · PC-12 vs TBM 960</a></li>
+<li><a class="source" title="BCA · Q1 2026 equipped prices, pp. 5, 7, 9" href="https://aviationweek.com/system/files/datasheets/BCA_PPH_CHARTS_2026.pdf" rel="noopener noreferrer" target="_blank">[25] BCA · Q1 2026 equipped prices, pp. 5, 7, 9</a></li>
 <li><a class="source" title="Pilatus · Skytech multi-brand remit" href="https://www.pilatus-aircraft.com/en/news/pilatus-kauft-amerikanisches-verkaufs-und-service-center-skytech-inc" rel="noopener noreferrer" target="_blank">[26] Pilatus · Skytech multi-brand remit</a></li>
-<li><a class="source" title="Pilatus · PC-24 air ambulance" href="https://www.pilatus-aircraft.com/en/pc-24-air-ambulance" rel="noopener noreferrer" target="_blank">[27] Pilatus · PC-24 air ambulance</a></li></ol></details>
+<li><a class="source" title="Pilatus · PC-24 air ambulance" href="https://www.pilatus-aircraft.com/en/pc-24-air-ambulance" rel="noopener noreferrer" target="_blank">[27] Pilatus · PC-24 air ambulance</a></li>
+<!--@@SOURCES@@--></ol></details>
 </main>
 <footer class="wrap">Rufino Martin · Independent public-source research. Not affiliated with or endorsed by Pilatus Aircraft Ltd.</footer>
 </body>

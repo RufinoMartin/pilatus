@@ -8,6 +8,8 @@ from pathlib import Path
 import hashlib
 import sys
 
+from market import extend
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 SRC = HERE
@@ -49,7 +51,9 @@ def main() -> int:
     if brief.count('/*@@TYPE@@*/') != 1:
         raise ValueError('expected one type placeholder in competition.html')
     fonts = first_style.replace('/*@@FONTS@@*/', parts['/*@@FONTS@@*/'])
-    brief = brief.replace('/*@@TYPE@@*/', fonts)
+    brief = extend(brief).replace('/*@@TYPE@@*/', fonts)
+    if '<!--@@' in brief:
+        raise ValueError('unresolved competition section')
     (ROOT / 'competition.html').write_text(brief, encoding='utf-8', newline='\n')
     print('wrote competition.html, sha256', hashlib.sha256(brief.encode()).hexdigest())
     return 0
