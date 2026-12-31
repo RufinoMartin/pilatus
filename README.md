@@ -6,6 +6,8 @@
 
 Independent research by **Rufino Martin** · Data & AI Labs
 
+**[Who competes with Pilatus? →](https://rufinomartin.github.io/pilatus/competition.html)** · One-page companion: 2025 sales, aircraft deliveries, services and the alternatives buyers consider in the Americas and Europe.
+
 A medical transport operator needs to schedule tomorrow’s crews. You promised an update by 15:00. At 14:50, the parts team still can’t confirm dispatch. **What do you tell the operator?**
 
 This case study proposes a 90-day trial at one service centre. The idea is to give operators time to make decisions, even when a part is still missing. The test is whether they need to chase fewer updates without moving the burden onto advisers or losing cases from the data.
@@ -47,9 +49,10 @@ Optional browser checks with [uv](https://docs.astral.sh/uv/) and Playwright:
 ```sh
 uv run --no-project --with playwright python -m playwright install chromium --only-shell
 uv run --no-project --with playwright python -B tests/browser_check.py
+uv run --no-project --with playwright --with pypdf python -B tests/competition_check.py
 ```
 
-The editable source is in [`src/`](./src/). The `gh-pages` branch serves only the same `index.html` and `.nojekyll`.
+The editable source is in [`src/`](./src/). The build produces two standalone files: [the case study](./index.html) and [the competition brief](./competition.html). The `gh-pages` branch serves those files and `.nojekyll`.
 
 ### Independence
 

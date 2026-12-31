@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Assemble the single-file edition of The Second Call.
+"""Build The Second Call and its standalone competition brief.
 
-Reads the editable parts in src/ and writes ../index.html.
+Reads the editable parts in src/ and writes ../index.html and ../competition.html.
 No third-party packages, no network, no build cache.
 """
 from pathlib import Path
@@ -41,6 +41,17 @@ def main() -> int:
     target.write_text(out, encoding="utf-8", newline="\n")
     digest = hashlib.sha256(out.encode("utf-8")).hexdigest()
     print(f"wrote {target} ({len(out.encode('utf-8')):,} bytes, sha256 {digest[:16]}…)")
+    # Share the embedded fonts and their licence, not the study's JS or data.
+    first_style = shell.split('<style>', 1)[1].split('</style>', 1)[0]
+    if first_style.count('/*@@FONTS@@*/') != 1 or 'SIL OPEN FONT LICENSE' not in first_style:
+        raise ValueError('expected a licensed font block in shell.html')
+    brief = read('competition.html')
+    if brief.count('/*@@TYPE@@*/') != 1:
+        raise ValueError('expected one type placeholder in competition.html')
+    fonts = first_style.replace('/*@@FONTS@@*/', parts['/*@@FONTS@@*/'])
+    brief = brief.replace('/*@@TYPE@@*/', fonts)
+    (ROOT / 'competition.html').write_text(brief, encoding='utf-8', newline='\n')
+    print('wrote competition.html, sha256', hashlib.sha256(brief.encode()).hexdigest())
     return 0
 
 
