@@ -82,6 +82,31 @@ class Study(unittest.TestCase):
                     self.assertEqual(h+int(self.text('aiFp')),k);self.assertEqual(h+int(self.text('aiMissed')),10)
                     if k==10:self.assertEqual(h,hits if mode=='model' else 2)
 
+    def test_ai_explanation(self):
+        self.assertIn('logistic regression',self.text('predict').lower())
+        self.assertIn('C-27',self.text('predict'))
+        self.assertIn('No model was trained',self.text('ex-ai'))
+        self.assertIn('6 of the 10',self.text('aiVerdict'))
+        self.assertIn('Oldest first finds 2',self.text('aiVerdict'))
+        self.assertIn('4 more chances',self.text('aiVerdict'))
+        self.assertIn('3rd',self.text('aiExample'))
+        self.assertIn('13th',self.text('aiExample'))
+        for mode,k,selected in [('model',10,True),('rule',10,False),('rule',13,True)]:
+            self.q('[data-airule='+mode+']').click()
+            self.val('aiFlags',k)
+            self.assertEqual(self.q('#aiGrid .flagged.miss:nth-child(13)').count(),int(selected))
+            self.assertIn('on your list' if selected else 'off your list',self.text('aiExample'))
+        self.q('[data-market=drift]').click()
+        for k,phrase in [(4,'1 more chance'),(10,'tie'),(20,'2 fewer')]:
+            self.val('aiFlags',k)
+            self.assertIn(phrase,self.text('aiVerdict'))
+        self.q('#aiReset').click()
+        self.p.reload()
+        self.p.wait_for_selector('html[data-ready]')
+        self.assertEqual(self.text('aiFlagsOut'),'10')
+        self.assertEqual(self.text('aiHits'),'6 of 10')
+        self.assertIn('4 more chances',self.text('aiVerdict'))
+
     def test_layout(self):
         for w in [390,320,360,430,515,680,768,980,1024,1200,1440]:
             self.p.set_viewport_size({'width':w,'height':820})

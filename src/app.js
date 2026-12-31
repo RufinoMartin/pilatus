@@ -792,9 +792,9 @@
     if (curRule !== 'model' && curRule !== 'rule') curRule = 'model';
 
     const conditions = {
-      signal: [DATA.ai.modelOrder, 'The strongest warning signs still travel with the cases.'],
-      simple: [[0,1,2,4,5,6,8,9,10,11,13,14,15,16,17,19,20,22,23,24,3,7,12,18,21,26,30,33,36,39,25,27,28,29,31,32,34,35,37,38], 'A noisy proxy pushes routine work to the top. Does age alone do better?'],
-      drift: [[3,7,0,1,2,4,5,6,8,9,10,11,13,14,15,16,17,19,20,22,12,18,21,26,30,33,36,39,23,24,25,27,28,29,31,32,34,35,37,38], 'After a routing change, only the first two warnings still work well. Try 4, 10 and 20 flags.']
+      signal: [DATA.ai.modelOrder, 'Imagine that advisers juggling many deadlines often miss an update. Here, the model uses that clue well.'],
+      simple: [[0,1,2,4,5,6,8,9,10,11,13,14,15,16,17,19,20,22,23,24,3,7,12,18,21,26,30,33,36,39,25,27,28,29,31,32,34,35,37,38], 'Imagine busy advisers have backup. The model puts their cases first, even though those customers hear back on time.'],
+      drift: [[3,7,0,1,2,4,5,6,8,9,10,11,13,14,15,16,17,19,20,22,12,18,21,26,30,33,36,39,23,24,25,27,28,29,31,32,34,35,37,38], 'Imagine teams now share incoming work. The old model still gets the first two right. Compare 4, 10 and 20 checks to see when the simpler rule wins.']
     };
     let market=store.get('market','signal');
     if (!Object.hasOwn(conditions,market)) market='signal';
@@ -805,6 +805,14 @@
       c.className = 'cell';
       grid.appendChild(c);
       cells.push(c);
+    }
+    // Trace one fixed promise across both lists without changing the order of the squares.
+    const example = 12;
+    cells[example].id = 'aiTrace';
+    const ordinal = new Intl.PluralRules('en', {type:'ordinal'});
+    function place(order) {
+      const n = order.indexOf(example) + 1;
+      return n + ({one:'st', two:'nd', few:'rd', other:'th'})[ordinal.select(n)];
     }
     var miss = {};
     DATA.ai.misses.forEach(function (m) { miss[m] = true; });
@@ -833,8 +841,11 @@
       $('#aiFp').textContent = String(fp);
       $('#aiMissed').textContent = String(total - res.hits);
       const m=hitsFor(prediction,k).hits, r=hitsFor(DATA.ai.ruleOrder,k).hits;
-      $('#aiVerdict').textContent=`At ${k} flags: model ${m} / ${total}, oldest first ${r} / ${total}. `+
-        (m>r?'Test silently. Identifying a miss has not prevented it.':m===r?'Tie. Keep the simpler rule.':'Oldest first wins. Retire or revise the model before use.');
+      const gap = Math.abs(m-r);
+      const takeaway = m === r ? 'It’s a tie. Keep the simpler rule.' :
+        `The model gives the team ${gap} ${m > r ? 'more' : 'fewer'} chance${gap === 1 ? '' : 's'} to step in.`;
+      $('#aiVerdict').textContent = `With ${k} checks, the model finds ${m} of the ${total} missed updates. Oldest first finds ${r}. ${takeaway}`;
+      $('#aiExample').textContent = `This customer heard back late or not at all. Their promise ranks ${place(prediction)} by risk and ${place(DATA.ai.ruleOrder)} by age. With ${k} checks, it’s ${res.flagged[example] ? 'on' : 'off'} your list.`;
       store.set('aiflags', k);
     }
     ruleBtns.forEach(function (b) {
@@ -843,6 +854,14 @@
         store.set('airule', curRule);
         update();
       });
+    });
+    $('#aiReset').addEventListener('click', function () {
+      market = 'signal';
+      curRule = 'model';
+      flags.value = flags.defaultValue;
+      store.set('market', market);
+      store.set('airule', curRule);
+      update();
     });
     var saved = +store.get('aiflags', 10);
     flags.value = String(Math.max(4, Math.min(20, isFinite(saved) ? saved : 10)));

@@ -764,6 +764,24 @@ footer{margin-top:clamp(46px,6vw,84px);border-top:1px solid var(--line);padding:
 .cell{width:100%;height:auto;aspect-ratio:1}
 .cell.miss:after{content:'';width:23%;height:23%;position:absolute;left:38%;top:38%;border-radius:100%;background:white}
 .aiwrap .sliders{grid-template-columns:1fr}
+#predict .sideNote p+p{margin-top:9px}
+#predict .aiBrief{max-width:90ch;color:var(--pale);font-size:15px;line-height:1.55}
+#predict .aiwrap{margin-top:20px}
+#predict .aiGuide{color:var(--pale);font-size:14px;line-height:1.5;margin-bottom:10px;max-width:85ch}
+#predict #aiTrace{outline:2px solid white;outline-offset:1px}
+#predict .legendRow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:410px;gap:6px}
+#predict .sw{flex-shrink:0}
+#predict #markets{border-top:1px solid var(--line);padding-top:16px;margin-bottom:10px}
+#predict #aiReset{background:transparent;color:var(--pale);margin-left:auto;border-color:transparent;text-decoration:underline;text-underline-offset:4px}
+#predict #aiReset:hover{color:var(--ink)}
+@media(max-width:980px){#predict .aiwrap .aigrid,#predict .legendRow{margin-left:0}}
+@media(max-width:680px){
+  #predict .aiwrap .readout{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  #predict .ro .rl{letter-spacing:0;font-size:10px}
+  #predict .ro .rv{font-size:clamp(15px,4.5vw,21px)}
+  #predict #aiReset{margin-left:0}
+  #predict .choices button{font-size:13px;padding:9px}
+}
 .aiwrap .readout{grid-template-columns:repeat(3,minmax(0,1fr))}
 .mixblock,.exBody,.modelGrid>*,.aiwrap>*,.exList,.chapter .wrap>*{min-width:0}
 #brk4{margin-top:18px}#brk4 .slider{margin:18px 0;max-width:550px}
@@ -1586,69 +1604,77 @@ h2{font:780 clamp(31px,3.7vw,54px)/1.1 Manrope;letter-spacing:-.047em}.chapter{m
 </section>
 <section class="chapter" id="predict" aria-labelledby="predictTitle"><div class="wrap">
     <header class="chapHead"><p class="kicker"><b>09</b> / 11 · When to use prediction</p>
-    <h2 id="predictTitle">A warning is only useful if someone can act.</h2><p class="lede">First ask whether a model finds more missed updates. Then check who could intervene in time and whether the operator could make a better decision.</p></header><p class="contextCase"></p>
+      <h2 id="predictTitle">Which customers might not hear from us on time?</h2>
+      <p class="lede">It’s 14:50 in <a href="#case">case C-27</a>. The operator needs to plan tomorrow’s crews. We promised an update by 15:00, but Parts still can’t confirm dispatch. <strong>We can keep the promise even if the part hasn’t moved.</strong></p>
+    </header>
+    <div class="cols2">
+      <div class="sideNote">
+        <h3>What would the team do?</h3>
+        <p>Give every adviser a reminder. If several updates are due at once, the team lead can check who needs help. In C-27, a quick check could prompt the adviser to call at 14:55:</p>
+        <p class="formula">“Dispatch is still unconfirmed. Please keep your backup option open. I’ll follow up with Parts and call you back by 16:00.”</p>
+      </div>
+      <div class="sideNote">
+        <h3>Where would AI help?</h3>
+        <p>If the lead can’t check every promise, I’d try <strong>logistic regression</strong>. It learns from past promises with two outcomes: the customer heard from us on time, or they didn’t.</p>
+        <p>Using clues like minutes left and how many other updates the adviser owes, it estimates the chance of missing each deadline. The lead checks the highest risks first. The adviser decides what to say.</p>
+      </div>
+    </div>
     <figure class="exhibit" id="ex-ai" aria-labelledby="aiTitle">
       <div class="exhead">
-        <p class="kicker"><b>Exhibit 11</b> · Reminder first, model later</p>
-        <span class="exTitle" id="aiTitle">A model earns a trial at the same workload, not in a slide</span>
+        <p class="kicker"><b>Exhibit 11</b> · Two ways to choose</p>
+        <span class="exTitle" id="aiTitle">You have 40 promises. Which ones do you check first?</span>
         <span class="tag illustrative">Illustrative</span>
       </div>
-      <p class="mut" style="font-size:13.5px;max-width:84ch">Before any model: a simple reminder. If advisers still struggle to prioritise, test a model that predicts missed updates against the reminder at the same daily workload. Use only information available at prediction time. Run it silently first, review false alarms by region, and retire it if it adds no value. <span class="tag inference">Inference</span></p>
-      <div class="choices" id="markets" role="group" aria-label="Illustrative model conditions">
-        <button type="button" data-market="signal">Useful signal</button>
-        <button type="button" data-market="simple">Simple rule wins</button>
-        <button type="button" data-market="drift">Process changes</button></div>
-      <p class="mut" id="marketNote"></p>
-      <div class="aiwrap" style="margin-top:14px">
+      <p class="aiBrief">Replay a separate set of 40 fictional cases. In 10, the customer got a late update or none at all. We know that now. Which list would have brought more of those cases to the lead’s attention beforehand?</p>
+      <div class="aiwrap">
         <div>
           <div class="ctrls" style="margin-top:0">
-            <div class="seg" role="group" aria-label="Risk ranking" id="aiRule">
-              <button type="button" data-airule="model" aria-pressed="true">Model score</button>
+            <div class="seg" role="group" aria-label="Which promises to check first" id="aiRule">
+              <button type="button" data-airule="model" aria-pressed="true">Highest risk first</button>
               <button type="button" data-airule="rule" aria-pressed="false">Oldest promise first</button>
             </div>
           </div>
           <div class="sliders">
-            <div class="slider"><label for="aiFlags">Cases flagged per day (workload) <output id="aiFlagsOut">10</output></label><input id="aiFlags" type="range" min="4" max="20" step="1" value="10"><span class="hint">Same 40 cases, same 10 missed updates. Flagging is a choice: fewer flags means less adviser work.</span></div>
+            <div class="slider"><label for="aiFlags">How many can you check? <output id="aiFlagsOut" for="aiFlags">10</output></label><input id="aiFlags" type="range" min="4" max="20" step="1" value="10"><span class="hint">Switch lists at 10 checks, then move the slider. Oldest first starts with the promise made earliest, regardless of when it’s due.</span></div>
           </div>
           <div class="readout">
-            <div class="ro"><span class="rl">At-risk cases identified</span><span class="rv" id="aiHits">6 of 10</span><span class="rs">at this daily workload</span></div>
-            <div class="ro"><span class="rl">False alarms</span><span class="rv" id="aiFp">4</span><span class="rs">flagged cases that would not have missed</span></div>
-            <div class="ro"><span class="rl">Still missed</span><span class="rv" id="aiMissed">4</span><span class="rs">outside the priority queue</span></div>
+            <div class="ro"><span class="rl">Misses found</span><span class="rv" id="aiHits">6 of 10</span><span class="rs">on your list</span></div>
+            <div class="ro"><span class="rl">False alarms</span><span class="rv" id="aiFp">4</span><span class="rs">on your list, but on time</span></div>
+            <div class="ro"><span class="rl">Misses left out</span><span class="rv" id="aiMissed">4</span><span class="rs">outside your list</span></div>
           </div>
           <p class="sentence" id="aiVerdict" aria-live="polite"></p>
         </div>
         <div>
+          <p class="aiGuide">One square per promise. A white dot means the customer didn’t hear back on time.</p>
           <div class="aigrid" id="aiGrid" aria-hidden="true"></div>
           <div class="legendRow">
-            <span><i class="sw hit"></i> flagged · would miss</span>
-            <span><i class="sw fa"></i> flagged · fine</span>
-            <span><i class="sw missed"></i> not flagged · would miss</span>
-            <span><i class="sw rest"></i> not flagged · fine</span>
+            <span><i class="sw hit"></i> On list · missed</span>
+            <span><i class="sw fa"></i> On list · on time</span>
+            <span><i class="sw missed"></i> Off list · missed</span>
+            <span><i class="sw rest"></i> Off list · on time</span>
           </div>
-          <p class="exfoot" style="margin-top:10px">Each square is one of 40 illustrative cases. Ten miss an update under routine care. We replay two priority lists against those same outcomes. No intervention is simulated. The model score ranking and the oldest-first rule are fictional; only the way we compare them is the point.</p>
+          <p class="sentence"><b>Follow the outlined square.</b> <span id="aiExample" aria-live="polite"></span></p>
         </div>
       </div>
+      <div class="choices" id="markets" role="group" aria-label="Try a different scenario">
+        <button type="button" data-market="signal">Model helps</button>
+        <button type="button" data-market="simple">Oldest first wins</button>
+        <button type="button" data-market="drift">Work changes</button>
+        <button type="button" id="aiReset">Reset to 10 checks</button>
+      </div>
+      <p class="aiGuide" id="marketNote" aria-live="polite"></p>
+      <figcaption class="exfoot"><b>No model was trained for this demo.</b> Both lists are hand-made. Switching lists changes who gets reviewed, not what happened. We can count chances to help, but we can’t claim we prevented a single missed update.</figcaption>
     </figure>
-
-    <div class="cols2">
-      <div class="sideNote">
-        <p class="kicker"><b>Inference</b></p>
-        <h3>How the team would work</h3>
-        <ul>
-          <li>Pair an analyst with a service adviser to review five recent cases. The analyst explains a discrepancy, proposes a change, presents the outcome to the centre lead.</li>
-          <li>Weekly reviews for coaching. Monthly meetings for investment decisions.</li>
-          <li>Technical staff keep responsibility for maintenance decisions; an aircraft on ground follows the existing escalation immediately.</li>
-          <li>Every promise has one owner, one deadline and one next action in the adviser’s normal queue.</li>
-        </ul>
+    <details class="explain" id="aiMethod">
+      <summary>How would I train and test this with real service records?</summary>
+      <div class="inner">
+        <p><strong>One row per promise.</strong> At each review, take a snapshot of newly eligible promises due in the next hour. For C-27 at 14:50, the original deadline is 15:00. Record the 10 minutes left, the time since the last customer contact and the adviser’s open workload. Don’t use anything learned later.</p>
+        <p><strong>One yes/no result.</strong> Did we miss the original deadline? An update at 14:55 means 0 (on time). A first update at 15:35 or no update means 1 (missed). If the contact history is incomplete, mark it unknown and leave it out of training.</p>
+        <p><strong>Test the ranking.</strong> Train on earlier weeks. For later weeks, hide the scores from advisers and compare three lists of the same size: highest risk, oldest promise and nearest deadline. Check false alarms by region and whether there was enough time to act.</p>
+        <p><strong>Test the benefit.</strong> If the model beats both rules, randomly assign comparable shifts to the best rule or the model. Keep reminders for everyone. At the same staff time, do more customers get useful updates on time and fewer have to call back? If not, keep the rule.</p>
+        <p>Only routine updates belong on this list. Aircraft on ground follow the existing escalation immediately. Technical staff retain all maintenance decisions.</p>
       </div>
-      <div class="sideNote">
-        <p class="kicker"><b>Inference</b></p>
-        <h3>If a new delivery date is uncertain</h3>
-        <p>Even when the estimate has not changed, the adviser can say what is outstanding and when the operator will hear back. If the contact is uncertain, escalate internally and keep the original deadline visible. The message is short; the discipline behind it is the product.</p>
-        <p class="formula" style="margin-top:8px">“We’re still waiting for dispatch confirmation. I’ll check with the parts team again at 14:00 and update you by 15:00 Zurich time, even if the estimate hasn’t changed.”</p>
-      </div>
-    </div>
-
+    </details>
   </div>
 </section>
 
@@ -2818,9 +2844,9 @@ const DATA = {
     if (curRule !== 'model' && curRule !== 'rule') curRule = 'model';
 
     const conditions = {
-      signal: [DATA.ai.modelOrder, 'The strongest warning signs still travel with the cases.'],
-      simple: [[0,1,2,4,5,6,8,9,10,11,13,14,15,16,17,19,20,22,23,24,3,7,12,18,21,26,30,33,36,39,25,27,28,29,31,32,34,35,37,38], 'A noisy proxy pushes routine work to the top. Does age alone do better?'],
-      drift: [[3,7,0,1,2,4,5,6,8,9,10,11,13,14,15,16,17,19,20,22,12,18,21,26,30,33,36,39,23,24,25,27,28,29,31,32,34,35,37,38], 'After a routing change, only the first two warnings still work well. Try 4, 10 and 20 flags.']
+      signal: [DATA.ai.modelOrder, 'Imagine that advisers juggling many deadlines often miss an update. Here, the model uses that clue well.'],
+      simple: [[0,1,2,4,5,6,8,9,10,11,13,14,15,16,17,19,20,22,23,24,3,7,12,18,21,26,30,33,36,39,25,27,28,29,31,32,34,35,37,38], 'Imagine busy advisers have backup. The model puts their cases first, even though those customers hear back on time.'],
+      drift: [[3,7,0,1,2,4,5,6,8,9,10,11,13,14,15,16,17,19,20,22,12,18,21,26,30,33,36,39,23,24,25,27,28,29,31,32,34,35,37,38], 'Imagine teams now share incoming work. The old model still gets the first two right. Compare 4, 10 and 20 checks to see when the simpler rule wins.']
     };
     let market=store.get('market','signal');
     if (!Object.hasOwn(conditions,market)) market='signal';
@@ -2831,6 +2857,14 @@ const DATA = {
       c.className = 'cell';
       grid.appendChild(c);
       cells.push(c);
+    }
+    // Trace one fixed promise across both lists without changing the order of the squares.
+    const example = 12;
+    cells[example].id = 'aiTrace';
+    const ordinal = new Intl.PluralRules('en', {type:'ordinal'});
+    function place(order) {
+      const n = order.indexOf(example) + 1;
+      return n + ({one:'st', two:'nd', few:'rd', other:'th'})[ordinal.select(n)];
     }
     var miss = {};
     DATA.ai.misses.forEach(function (m) { miss[m] = true; });
@@ -2859,8 +2893,11 @@ const DATA = {
       $('#aiFp').textContent = String(fp);
       $('#aiMissed').textContent = String(total - res.hits);
       const m=hitsFor(prediction,k).hits, r=hitsFor(DATA.ai.ruleOrder,k).hits;
-      $('#aiVerdict').textContent=`At ${k} flags: model ${m} / ${total}, oldest first ${r} / ${total}. `+
-        (m>r?'Test silently. Identifying a miss has not prevented it.':m===r?'Tie. Keep the simpler rule.':'Oldest first wins. Retire or revise the model before use.');
+      const gap = Math.abs(m-r);
+      const takeaway = m === r ? 'It’s a tie. Keep the simpler rule.' :
+        `The model gives the team ${gap} ${m > r ? 'more' : 'fewer'} chance${gap === 1 ? '' : 's'} to step in.`;
+      $('#aiVerdict').textContent = `With ${k} checks, the model finds ${m} of the ${total} missed updates. Oldest first finds ${r}. ${takeaway}`;
+      $('#aiExample').textContent = `This customer heard back late or not at all. Their promise ranks ${place(prediction)} by risk and ${place(DATA.ai.ruleOrder)} by age. With ${k} checks, it’s ${res.flagged[example] ? 'on' : 'off'} your list.`;
       store.set('aiflags', k);
     }
     ruleBtns.forEach(function (b) {
@@ -2869,6 +2906,14 @@ const DATA = {
         store.set('airule', curRule);
         update();
       });
+    });
+    $('#aiReset').addEventListener('click', function () {
+      market = 'signal';
+      curRule = 'model';
+      flags.value = flags.defaultValue;
+      store.set('market', market);
+      store.set('airule', curRule);
+      update();
     });
     var saved = +store.get('aiflags', 10);
     flags.value = String(Math.max(4, Math.min(20, isFinite(saved) ? saved : 10)));
