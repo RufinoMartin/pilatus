@@ -31,7 +31,7 @@ class Balance(HTMLParser):
             self.buttons += 1
         if tag in VOID:
             return
-        if tag in SVG_SELF and self.get_starttag_text().rstrip().endswith("/>"):
+        if tag in SVG_SELF and (self.get_starttag_text() or "").rstrip().endswith("/>"):
             return
         self.stack.append((tag, self.getpos()))
 
@@ -110,6 +110,18 @@ def main() -> int:
         if snippet not in html:
             check(f"figure {snippet} present", False)
     check("key figures present", all(x in html for x in ["1,672", "1,869", "2,958", "3,678", "102"]))
+
+    # The publishing branch carries the same checks and HTML as the source tree.
+    brief = (ROOT / "competition.html").read_text(encoding="utf-8")
+    report = Balance()
+    report.feed(brief)
+    check("competition tag balance", not report.problems and not report.stack)
+    check("competition standalone", "@@TYPE@@" not in brief and "@font-face" in brief
+          and "default-src 'none'" in brief and "<script" not in brief)
+    for key, values in [("region", [776, 572, 190, 99, 35]), ("sales", [1181, 491]),
+                        ("delivered", [82, 50, 14, 1])]:
+        numbers = [int(n) for n in re.findall(rf'data-{key}="(\d+)"', brief)]
+        check(f"competition {key}", numbers == values)
 
     if DOCX.exists():
         digest = hashlib.sha256(DOCX.read_bytes()).hexdigest()

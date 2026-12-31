@@ -1,9 +1,8 @@
 """Local or --live regression check for the single-page competition brief."""
-import io
+import re
 import sys
 from pathlib import Path
-from playwright.sync_api import sync_playwright
-from pypdf import PdfReader
+from browser_check import browser_session, isolated_browser
 
 ROOT = Path(__file__).resolve().parents[1]
 FILE = ROOT / 'competition.html'
@@ -13,8 +12,8 @@ SITE = 'https://rufinomartin.github.io/pilatus/competition.html'
 def verify():
     assert FILE.exists(), 'Missing standalone competition brief'
     target = SITE if '--live' in sys.argv else FILE.as_uri()
-    with sync_playwright() as pw:
-        browser = pw.chromium.launch(headless=True)
+    with browser_session() as pw:
+        browser = isolated_browser(pw)
         page = browser.new_page(viewport={'width': 1366, 'height': 768})
         errors = []
         page.on('request', lambda r: errors.append(r.url) if r.url.startswith('http') and r.url != SITE else None)
@@ -62,9 +61,11 @@ def verify():
             phone.locator('summary').click()
             assert phone.evaluate('[innerWidth,document.documentElement.scrollWidth,visualViewport.scale]') == [width, width, 1]
             phone.close()
-        doc = PdfReader(io.BytesIO(page.pdf(prefer_css_page_size=True, print_background=True)))
-        assert len(doc.pages) == 1
-        printed = ' '.join(doc.pages[0].extract_text().split())
+        page.emulate_media(media='print')
+        printed = ' '.join(page.locator('body').inner_text().split())
+        # Chromium emits explicit PDF page objects. Count leaves, not /Pages nodes.
+        pdf = page.pdf(prefer_css_page_size=True, print_background=True)
+        assert pdf.startswith(b'%PDF-') and len(re.findall(rb'/Type\s*/Page\b', pdf)) == 1
         for label in ('King Air', 'Phenom', 'Grob', 'CrystalCare', '119m', 'Rufino Martin'):
             assert label in printed, label
         assert not errors, errors

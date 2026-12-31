@@ -49,10 +49,10 @@ Optional browser checks with [uv](https://docs.astral.sh/uv/) and Playwright:
 ```sh
 uv run --no-project --with playwright python -m playwright install chromium --only-shell
 uv run --no-project --with playwright python -B tests/browser_check.py
-uv run --no-project --with playwright --with pypdf python -B tests/competition_check.py
+uv run --no-project --with playwright python -B tests/competition_check.py
 ```
 
-The editable source is in [`src/`](./src/). The build produces two standalone files: [the case study](./index.html) and [the competition brief](./competition.html). The `gh-pages` branch serves those files and `.nojekyll`.
+The editable source is in [`src/`](./src/). The build produces two standalone files: [the case study](./index.html) and [the competition brief](./competition.html). The `gh-pages` branch contains the same HTML files, `.nojekyll` and the public `tests/static_check.py` required to validate the deployment snapshot.
 
 ### Independence
 

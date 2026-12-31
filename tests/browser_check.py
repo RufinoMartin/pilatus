@@ -6,11 +6,20 @@ import math
 
 URL = (Path(__file__).resolve().parents[1]/'index.html').as_uri()
 
+def browser_session():
+    return sync_playwright()
+
+
+def isolated_browser(pw):
+    """Use the same clean headless shell for both standalone pages."""
+    return pw.chromium.launch(headless=True)
+
+
 class Study(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.pw = sync_playwright().start()
-        cls.browser = cls.pw.chromium.launch(headless=True)
+        cls.pw = browser_session().start()
+        cls.browser = isolated_browser(cls.pw)
 
     @classmethod
     def tearDownClass(cls):
